@@ -1,52 +1,44 @@
-{# Material header with a small, user-controlled navigation density switch. #}
-{% set class = "md-header" %}
-{% if "navigation.tabs.sticky" in features %}
-  {% set class = class ~ " md-header--shadow md-header--lifted" %}
-{% elif "navigation.tabs" not in features %}
-  {% set class = class ~ " md-header--shadow" %}
-{% endif %}
-<header class="{{ class }}" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
-      {% include "partials/logo.html" %}
+{% set english = lang.t("language") == "en" %}
+{% set root = "en/" if english else "" %}
+{% set current = page.url | d("") %}
+{% set links = [
+  ("archive/", "Archive" if english else "归档", current.startswith(("archive/", "category/", "timeline/", "en/archive/"))),
+  ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
+  ("about/", "About" if english else "关于", current == root ~ "about/")
+] %}
+{% macro section_links() %}
+  {% for path, label, active in links %}
+    <a href="{{ (root ~ path) | url }}"{% if active %} aria-current="{{ 'page' if current == root ~ path else 'location' }}"{% endif %}>{{ label }}</a>
+  {% endfor %}
+{% endmacro %}
+{% macro language_link() %}
+  {% if alternate_page or current %}
+    {% set target = alternate_page.url if alternate_page else ("" if english else "en/") %}
+    <a class="site-language" href="{{ target | url }}" hreflang="{{ 'zh' if english else 'en' }}"
+      lang="{{ 'zh' if english else 'en' }}" aria-label="{{ ('中文' if alternate_page else '中文首页') if english else ('English' if alternate_page else 'English home') }}">
+      {{ "中文" if english else "EN" }}
     </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      {% set icon = config.theme.icon.menu or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic"><span class="md-ellipsis">{{ config.site_name }}</span></div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">{{ page.meta.title if page.meta and page.meta.title else page.title }}</span>
-        </div>
-      </div>
-    </div>
-    {% if config.theme.palette %}
-      {% if not config.theme.palette is mapping %}{% include "partials/palette.html" %}{% endif %}
-    {% endif %}
-    {% if not config.theme.palette is mapping %}{% include "partials/javascripts/palette.html" %}{% endif %}
-    {% if config.extra.alternate %}{% include "partials/alternate.html" %}{% endif %}
-    {% if "material/search" in config.plugins %}
-      {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled %}
-        <label class="md-header__button md-icon" for="__search">
-          {% set icon = config.theme.icon.search or "material/magnify" %}
-          {% include ".icons/" ~ icon ~ ".svg" %}
-        </label>
-        {% include "partials/search.html" %}
-      {% endif %}
-    {% endif %}
-    <button class="md-header__button md-icon nav-mode-toggle" type="button"
-      data-nav-mode-toggle aria-pressed="false" title="固定导航栏">
-      {% include ".icons/material/pin.svg" %}
-      <span class="md-header__button-label">固定导航栏</span>
-    </button>
-    {% if config.repo_url %}
-      <div class="md-header__source">{% include "partials/source.html" %}</div>
-    {% endif %}
-  </nav>
-  {% if "navigation.tabs.sticky" in features and "navigation.tabs" in features %}
-    {% include "partials/tabs.html" %}
+  {% else %}
+    <a class="site-language" href="{{ 'en/' | url }}" hreflang="en" lang="en" aria-label="English home">EN</a>
   {% endif %}
+{% endmacro %}
+<script src="{{ 'javascripts/appearance.js' | url }}"></script>
+<header class="md-header site-header" data-md-component="header" id="top">
+  <nav class="site-header__inner" aria-label="{{ 'Main navigation' if english else '主导航' }}">
+    <a class="site-brand" href="{{ root | url }}">{{ "leida’s notebook" if english else "leida 的笔记本" }}</a>
+    <div class="site-sections">{{ section_links() }}</div>
+    <a class="site-search" href="{{ (root ~ 'search/') | url }}" aria-keyshortcuts="/">
+      {% include ".icons/material/magnify.svg" %}<span>{{ "Search" if english else "搜索" }}</span>
+    </a>
+    <div class="site-language-desktop">{{ language_link() }}</div>
+    <details class="site-menu">
+      <summary>{% include ".icons/material/menu.svg" %}<span>{{ "Menu" if english else "菜单" }}</span></summary>
+      <div class="site-menu__panel">
+        {{ section_links() }}
+        {{ language_link() }}
+        {% include "partials/appearance.html" %}
+        <button type="button" data-close-menu>{{ "Close" if english else "关闭" }}</button>
+      </div>
+    </details>
+  </nav>
 </header>

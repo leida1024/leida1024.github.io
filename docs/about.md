@@ -1,22 +1,10 @@
 ---
 title: 关于
-hide:
-  - toc
+template: about.html
 ---
 
 # 关于
 
-这里保存我在系统开发、硬件平台、软件工具和日常问题排查中的记录，也包括少量阅读与站点维护笔记。
+**leida**
 
-内容以实际操作、问题定位和资料整理为主。文章中的版本、设备和环境都有具体背景，遇到相似问题时，
-请结合自己的系统版本和使用场景验证，不把个人记录直接当作通用结论。
-
-## 内容入口
-
-- [首页](index.md)：按发布时间浏览全部文章。
-- [专题](topics/index.md)：按阅读方向进入文章。
-- [时间线](timeline/index.md)：按发布时间年份和月份浏览文章。
-
-## 代码仓库
-
-站点源码和文章可以在 [GitHub](https://github.com/leida1024/leida1024.github.io) 查看。
+[GitHub](https://github.com/leida1024)

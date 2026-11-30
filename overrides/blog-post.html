@@ -1,57 +1,63 @@
 {% extends "main.html" %}
-{% import "partials/nav-item.html" as item with context %}
-
 {% block container %}
-  <div class="md-content md-content--post" data-md-component="content">
-    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
-      <div class="md-sidebar__scrollwrap">
-        <div class="md-sidebar__inner md-post">
-          <nav class="md-nav md-nav--primary" aria-label="文章导航" data-category-tree>
-            <div class="md-post__back">
-              <div class="md-nav__title md-nav__container">
-                {% set primary_category = page.categories | first %}
-                <a href="{{ primary_category.url | url }}" class="md-nav__link">
-                  {% include ".icons/material/arrow-left.svg" %}
-                  <span class="md-ellipsis">
-                    返回{{ config.extra.category_labels.get(primary_category.title, primary_category.title) }}分类
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            {% set category_tree_expand_all = false %}
-            {% include "partials/category-sidebar.html" %}
-
-            {% if page.config.links %}
-              <ul class="md-post__meta md-nav__list">
-                <li class="md-nav__item md-nav__item--section">
-                  <div class="md-post__title">
-                    <span class="md-ellipsis">{{ lang.t("blog.references") }}</span>
-                  </div>
-                  <nav class="md-nav">
-                    <ul class="md-nav__list">
-                      {% for nav_item in page.config.links %}
-                        {% set path = "__ref_" ~ loop.index %}
-                        {{ item.render(nav_item, path, 1) }}
-                      {% endfor %}
-                    </ul>
-                  </nav>
-                </li>
-              </ul>
-            {% endif %}
-          </nav>
+  {% set english = lang.t("language") == "en" %}
+  {% set archive = 'en/archive/' if english else 'archive/' %}
+  <div class="md-content" data-md-component="content">
+    <div class="site-article-layout">
+      <article class="md-content__inner md-typeset site-article">
+        <a class="site-back" href="{{ archive | url }}">{{ "Archive" if english else "归档" }}</a>
+        <h1>{{ page.title }}</h1>
+        <div class="article-timebar">
+          <time datetime="{{ page.meta.published_at }}">{{ page.meta.published_at.strftime("%Y-%m-%d") }}</time>
+          {% if page.meta.updated_at and page.meta.updated_at != page.meta.published_at %}
+            <span>{{ "Updated" if english else "更新于" }} <time datetime="{{ page.meta.updated_at }}">{{ page.meta.updated_at.strftime("%Y-%m-%d") }}</time></span>
+          {% endif %}
+          {% for category in page.categories %}
+            <a href="{{ category.url | url }}">{{ config.extra.category_labels.get(category.title, category.title) }}</a>
+          {% endfor %}
+          {% if alternate_page %}
+            <a href="{{ alternate_page.url | url }}" lang="{{ 'zh' if english else 'en' }}">{{ "中文原文" if english else "English" }}</a>
+          {% endif %}
         </div>
-      </div>
-    </div>
-    <div class="md-content__inner">
-      {% if "navigation.path" in features %}
-        {% include "partials/category-path.html" %}
-      {% endif %}
-      <article class="md-typeset">
-        {% block content %}
-          {% include "partials/content.html" %}
-        {% endblock %}
+        {% set headings = page.toc %}
+        {% set first = headings | first %}
+        {% if first and first.level == 1 %}{% set headings = first.children %}{% endif %}
+        {% if headings %}
+          <details class="site-mobile-toc">
+            <summary>{{ "Contents" if english else "文章目录" }}</summary>
+            {% with toc = headings %}{% include "partials/site-toc.html" %}{% endwith %}
+          </details>
+        {% endif %}
+        {{ page.content }}
+        {% if not english %}{% include "partials/article-history.html" %}{% endif %}
+        {% for series in article_series %}
+          <nav class="site-article-end" aria-label="{{ series.title }}">
+            <a href="{{ series.url | url }}">{{ series.title }}</a>
+            {% if series.next %}<a href="{{ series.next.url | url }}">下一篇：{{ series.next.title }}</a>{% endif %}
+          </nav>
+        {% endfor %}
+        {% if article_links %}
+          <section class="site-related">
+            <h2>{{ "Further reading" if english else "继续阅读" }}</h2>
+            <ul>
+              {% for item in article_links %}<li><a href="{{ item.url | url }}">{{ item.title }}</a></li>{% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+        <nav class="site-article-end" aria-label="{{ 'Reading navigation' if english else '阅读导航' }}">
+          <a href="{{ archive | url }}">{{ "Back to archive" if english else "返回归档" }}</a>
+          <a href="#top">{{ "Back to top" if english else "返回顶部" }}</a>
+        </nav>
+        {% include "partials/comments.html" %}
       </article>
+      {% if headings %}
+        <aside class="site-desktop-toc">
+          <nav aria-label="{{ 'Contents' if english else '文章目录' }}">
+            <strong>{{ "Contents" if english else "文章目录" }}</strong>
+            {% with toc = headings %}{% include "partials/site-toc.html" %}{% endwith %}
+          </nav>
+        </aside>
+      {% endif %}
     </div>
   </div>
 {% endblock %}

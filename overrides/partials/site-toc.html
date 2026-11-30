@@ -1,0 +1,8 @@
+<ul>
+  {% for heading in toc recursive %}
+    <li>
+      <a href="{{ heading.url | e }}">{{ heading.title | striptags }}</a>
+      {% if heading.children %}<ul>{{ loop(heading.children) }}</ul>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

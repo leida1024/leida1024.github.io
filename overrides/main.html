@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block site_nav %}{% endblock %}
+{% block htmltitle %}
+  {% if lang.t("language") == "en" %}
+    <title>{% if page.url != "en/" %}{{ page.title | e }} · {% endif %}leida’s notebook</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+{% block extrahead %}
+  {% if alternate_page %}
+    <link rel="alternate" hreflang="{{ lang.t('language') }}" href="{{ page.canonical_url }}">
+    <link rel="alternate" hreflang="{{ 'zh' if lang.t('language') == 'en' else 'en' }}" href="{{ alternate_page.canonical_url }}">
+  {% endif %}
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ ('en/feed.xml' if lang.t('language') == 'en' else 'feed.xml') | url }}">
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "main.html" %}
+{% block content %}
+  {{ page.content }}
+  <ol class="topic-reading">
+    {% for post in topic_posts %}
+      <li><a href="{{ post.url | url }}">{{ post.title }}</a>
+        {% if post.meta.description %}<p>{{ post.meta.description }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+  <p><a href="{{ 'topics/' | url }}">返回专题</a></p>
+{% endblock %}

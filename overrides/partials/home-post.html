@@ -1,0 +1,11 @@
+<article class="home-entry md-typeset">
+  <h2><a href="{{ post.url | url }}">{{ post.title }}</a></h2>
+  <div class="home-entry__meta">
+    <time datetime="{{ post.meta.published_at }}">{{ post.meta.published_at.strftime("%Y-%m-%d") }}</time>
+    {% if english %}<span>{{ post.meta.topic }}</span>{% endif %}
+    {% for category in post.categories %}
+      <a href="{{ category.url | url }}">{{ config.extra.category_labels.get(category.title, category.title) }}</a>
+    {% endfor %}
+  </div>
+  {% if post.meta.description %}<p>{{ post.meta.description }}</p>{% endif %}
+</article>

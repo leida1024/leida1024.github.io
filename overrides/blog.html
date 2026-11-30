@@ -3,59 +3,47 @@
   {% set is_home = page.is_homepage %}
   {% set is_category = page.url.startswith("category/") %}
   {% set is_timeline_archive = page.url.startswith("timeline/") %}
-  <div class="md-content{% if is_category or is_timeline_archive %} md-content--post{% endif %}" data-md-component="content">
-    {% if is_category or is_timeline_archive %}
-      <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
-        <div class="md-sidebar__scrollwrap">
-          <div class="md-sidebar__inner md-post">
-            <nav class="md-nav md-nav--primary"
-              aria-label="{% if is_category %}分类文章导航{% else %}时间线文章导航{% endif %}"
-              {% if is_category %}data-category-tree{% endif %}>
-              <div class="md-post__back">
-                <div class="md-nav__title md-nav__container">
-                  <a href="{{ ('category/' if is_category else 'timeline/') | url }}" class="md-nav__link">
-                    {% include ".icons/material/arrow-left.svg" %}
-                    <span class="md-ellipsis">{% if is_category %}所有分类{% else %}完整时间线{% endif %}</span>
-                  </a>
-                </div>
-              </div>
-              {% if is_category %}
-                {% set category_tree_expand_all = false %}
-                {% include "partials/category-sidebar.html" %}
-              {% else %}
-                {% include "partials/timeline-sidebar.html" %}
-              {% endif %}
-            </nav>
-          </div>
-        </div>
-      </div>
-    {% endif %}
+  <div class="md-content" data-md-component="content">
     <div class="md-content__inner{% if is_home %} home-feed{% endif %}">
-      {% if "navigation.path" in features %}
-        {% if is_category %}
-          {% include "partials/category-path.html" %}
-        {% elif is_timeline_archive %}
-          {% include "partials/timeline-path.html" %}
-        {% endif %}
-      {% endif %}
       <header class="md-typeset">
-        {% if page.url.startswith("category/") %}
+        {% if is_category %}
           <h1>{{ config.extra.category_labels.get(page.title, page.title) }}</h1>
+          <p><a href="{{ 'category/' | url }}">全部分类</a> · {{ posts | length }} 篇</p>
+          <label class="category-switch">
+            <span>切换分类</span>
+            <select onchange="location.href = this.value">
+              <option value="{{ 'category/' | url }}">全部分类</option>
+              {% for category in site_categories %}
+                <option value="{{ category.url | url }}"{% if category.url == page.url %} selected{% endif %}>
+                  {{ config.extra.category_labels.get(category.title, category.title) }}（{{ category.posts | length }}）
+                </option>
+              {% endfor %}
+            </select>
+          </label>
         {% else %}
           {{ page.content }}
+          {% if is_timeline_archive %}
+            <p><a href="{{ ('archive/#year-' ~ page.url.split('/')[1]) | url }}">返回归档</a></p>
+          {% endif %}
         {% endif %}
       </header>
       {% if is_home %}
-        {% set posts = posts | sort(reverse=true, attribute="meta.published_at") %}
+        {% set posts = (posts | sort(reverse=true, attribute="meta.published_at"))[:6] %}
       {% endif %}
       {% for post in posts %}
-        {% include "partials/post.html" %}
+        {% include "partials/home-post.html" if is_home else "partials/post.html" %}
       {% endfor %}
-      {% if pagination %}
-        {% block pagination %}
-          {% include "partials/pagination.html" %}
-        {% endblock %}
+      {% if is_home %}
+        <div class="home-more md-typeset"><a href="{{ 'archive/' | url }}">查看全部文章 →</a></div>
+        <section class="home-topics md-typeset" aria-labelledby="home-topics">
+          <h2 id="home-topics">专题</h2>
+          <ul>
+            <li><a href="{{ 'topics/linux-workstation/' | url }}">搭建 Linux 工作环境</a></li>
+            <li><a href="{{ 'topics/fpga-notes/' | url }}">FPGA 工具与开发板笔记</a></li>
+          </ul>
+        </section>
       {% endif %}
+      {% if pagination %}{% include "partials/pagination.html" %}{% endif %}
     </div>
   </div>
 {% endblock %}

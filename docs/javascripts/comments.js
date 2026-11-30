@@ -41,6 +41,9 @@
     };
 
     Object.entries(attributes).forEach(([name, value]) => script.setAttribute(name, value));
+    script.addEventListener("error", () => {
+      comments.querySelector("[data-giscus-status]").hidden = false;
+    });
     script.async = true;
     comments.dataset.initialized = "true";
     mount.appendChild(script);

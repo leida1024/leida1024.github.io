@@ -6,7 +6,10 @@ hide:
 
 # 专题
 
-这里是按阅读方向人工整理的入口，不替代文章的自动分类。
+- [搭建 Linux 工作环境](linux-workstation/index.md) · 5 篇，从软件源和输入法到终端和配置备份
+- [FPGA 工具与开发板笔记](fpga-notes/index.md) · 4 篇，覆盖工具安装、仿真和开发板资料
+
+## 按领域浏览
 
 <div class="grid cards topic-groups" markdown>
 

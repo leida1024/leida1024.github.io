@@ -1,6 +1,7 @@
 {% if page.meta.date %}
   <section class="giscus-comments" data-giscus-comments aria-labelledby="__comments">
     <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
+    <p data-giscus-status role="status" hidden>评论暂时无法加载。<a href="{{ config.repo_url }}/discussions">打开 GitHub Discussions</a></p>
     <div data-giscus-mount></div>
   </section>
 {% endif %}

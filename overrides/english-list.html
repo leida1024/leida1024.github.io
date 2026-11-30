@@ -1,0 +1,21 @@
+{% extends "main.html" %}
+{% block content %}
+  {{ page.content }}
+  {% if page.url == "en/" %}
+    {% set english = true %}
+    {% for post in english_posts[:6] %}
+      {% include "partials/home-post.html" %}
+    {% endfor %}
+    <p><a href="{{ 'en/archive/' | url }}">View the archive →</a></p>
+  {% else %}
+    {% for year, posts in english_posts | groupby("meta.published_at.year") | reverse %}
+      <h2>{{ year }}</h2>
+      <ul>
+        {% for post in posts %}
+          <li><time datetime="{{ post.meta.published_at }}">{{ post.meta.published_at.strftime("%m-%d") }}</time> · <a href="{{ post.url | url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+    <p><a href="{{ 'en/topics/' | url }}">Browse topics</a></p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{% set locale = "en" if page and page.url.startswith("en/") else config.theme.language %}
+{% import "partials/languages/" ~ locale ~ ".html" as messages %}
+{% import "partials/languages/en.html" as fallback %}
+{% macro t(key) -%}
+  {{- messages.t(key) or fallback.t(key) or key -}}
+{%- endmacro %}

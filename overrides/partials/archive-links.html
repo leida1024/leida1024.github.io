@@ -1,0 +1,4 @@
+<nav class="archive-views" aria-label="归档视图">
+  <a href="{{ 'archive/' | url }}"{% if page.url == "archive/" %} aria-current="page"{% endif %}>按时间</a>
+  <a href="{{ 'category/' | url }}"{% if page.url == "category/" %} aria-current="page"{% endif %}>按分类</a>
+</nav>

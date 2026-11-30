@@ -21,7 +21,7 @@
         {% if post.categories %}
           <li class="md-meta__item">
             {% for category in post.categories %}
-              <a href="{{ category.url | url }}" class="md-meta__link"{% if is_home %} data-post-category-key="{{ category.title | e }}"{% endif %}>
+              <a href="{{ category.url | url }}" class="md-meta__link">
                 {{- config.extra.category_labels.get(category.title, category.title) -}}
               </a>
               {%- if loop.revindex > 1 %}, {% endif -%}
