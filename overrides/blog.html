@@ -1,5 +1,6 @@
 {% extends "main.html" %}
 {% block container %}
+  {% set is_home = page.is_homepage %}
   {% set is_category = page.url.startswith("category/") %}
   {% set is_timeline_archive = page.url.startswith("timeline/") %}
   <div class="md-content{% if is_category or is_timeline_archive %} md-content--post{% endif %}" data-md-component="content">
@@ -29,7 +30,7 @@
         </div>
       </div>
     {% endif %}
-    <div class="md-content__inner">
+    <div class="md-content__inner{% if is_home %} home-feed{% endif %}">
       {% if "navigation.path" in features %}
         {% if is_category %}
           {% include "partials/category-path.html" %}
@@ -44,6 +45,9 @@
           {{ page.content }}
         {% endif %}
       </header>
+      {% if is_home %}
+        {% set posts = posts | sort(reverse=true, attribute="meta.published_at") %}
+      {% endif %}
       {% for post in posts %}
         {% include "partials/post.html" %}
       {% endfor %}

@@ -90,7 +90,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
-  - javascripts/sort-posts.js
+  - javascripts/filter-posts.js
   - javascripts/nav-mode.js
   - javascripts/comments.js
   - javascripts/category-tree.js

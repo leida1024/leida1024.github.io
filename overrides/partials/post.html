@@ -1,20 +1,16 @@
 <article
   class="md-post md-post--excerpt"
-  data-post-published="{{ post.meta.published_at }}"
-  data-post-updated="{{ post.meta.updated_at or post.meta.published_at }}"
-  data-post-title="{{ post.title }}"
-  data-post-categories="{% for category in post.categories %}{{ category.title | e }}{% if loop.revindex > 1 %}|{% endif %}{% endfor %}"
 >
   <header class="md-post__header">
     <div class="md-post__meta md-meta">
       <ul class="md-meta__list">
         <li class="md-meta__item">
-          发布于
+          {% if not is_home %}发布于{% endif %}
           <time datetime="{{ post.meta.published_at }}">
-            {{- post.meta.published_at | date -}}
+            {{- post.meta.published_at.strftime("%Y-%m-%d") if is_home else post.meta.published_at | date -}}
           </time>
         </li>
-        {% if post.meta.updated_at and post.meta.updated_at != post.meta.published_at %}
+        {% if not is_home and post.meta.updated_at and post.meta.updated_at != post.meta.published_at %}
           <li class="md-meta__item">
             更新于
             <time datetime="{{ post.meta.updated_at }}">
@@ -25,14 +21,14 @@
         {% if post.categories %}
           <li class="md-meta__item">
             {% for category in post.categories %}
-              <a href="{{ category.url | url }}" class="md-meta__link">
+              <a href="{{ category.url | url }}" class="md-meta__link"{% if is_home %} data-post-category-key="{{ category.title | e }}"{% endif %}>
                 {{- config.extra.category_labels.get(category.title, category.title) -}}
               </a>
               {%- if loop.revindex > 1 %}, {% endif -%}
             {% endfor -%}
           </li>
         {% endif %}
-        {% if post.config.readtime %}
+        {% if not is_home and post.config.readtime %}
           {% set time = post.config.readtime %}
           <li class="md-meta__item">
             {% if time == 1 %}
@@ -47,7 +43,7 @@
   </header>
   <div class="md-post__content md-typeset">
     {{ post.content }}
-    {% if post.more %}
+    {% if post.more and not is_home %}
       <nav class="md-post__action">
         <a href="{{ post.url | url }}">{{ lang.t("blog.continue") }}</a>
       </nav>
