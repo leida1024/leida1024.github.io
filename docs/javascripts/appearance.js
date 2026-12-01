@@ -1,69 +1,121 @@
 (() => {
+  const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)");
-  const key = "leida-appearance";
-  let preference = "system";
-  try {
-    preference = localStorage.getItem(key) || preference;
-  } catch {
-    // The page can still follow the system with storage disabled.
-  }
+  const narrow = matchMedia("(max-width: 60.99em)");
+  const text = root.lang.startsWith("en") ? {
+    appearance: {system: "Following system. Switch to light", light: "Light. Switch to dark", dark: "Dark. Follow the system"},
+    pin: {fixed: "Header is pinned. Switch to auto-hide", auto: "Header hides while scrolling down. Pin it"},
+    open: "Show sidebar", close: "Hide sidebar"
+  } : {
+    appearance: {system: "外观跟随系统，点击切到浅色", light: "当前浅色，点击切到深色", dark: "当前深色，点击改为跟随系统"},
+    pin: {fixed: "导航栏已固定，点击改为自动隐藏", auto: "导航栏向下滚动时自动隐藏，点击固定"},
+    open: "展开侧栏", close: "收起侧栏"
+  };
 
-  function apply() {
-    const dark = preference === "dark" || (preference === "system" && system.matches);
-    document.body.dataset.mdColorScheme = dark ? "slate" : "default";
-    document.querySelectorAll("[data-appearance]").forEach(select => {
-      select.value = preference;
-    });
-  }
-
-  apply();
-  document.addEventListener("DOMContentLoaded", apply);
-  system.addEventListener("change", apply);
-  document.addEventListener("change", event => {
-    if (!event.target.matches("[data-appearance]")) return;
-    preference = event.target.value;
+  // With storage disabled, choices last until the page closes.
+  function read(key, allowed) {
     try {
-      localStorage.setItem(key, preference);
+      const value = localStorage.getItem(key);
+      return allowed.includes(value) ? value : allowed[0];
     } catch {
-      // The preference still applies until this page closes.
+      return allowed[0];
     }
-    apply();
-  });
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* see read() */ }
+  }
+
+  let appearance = read("leida-appearance", ["system", "light", "dark"]);
+  let pin = read("leida-nav-mode", ["auto", "fixed"]);
+  // Wide screens remember the sidebar. Narrow screens use a drawer that starts closed.
+  let wideSidebar = read("leida-sidebar", ["open", "closed"]);
+  let drawerOpen = false;
+
+  function paint() {
+    const dark = appearance === "dark" || (appearance === "system" && system.matches);
+    document.body.dataset.mdColorScheme = dark ? "slate" : "default";
+    root.dataset.sidebar = narrow.matches ? (drawerOpen ? "open" : "closed") : wideSidebar;
+    root.dataset.drawer = String(drawerOpen);
+  }
+  paint();
 
   document.addEventListener("DOMContentLoaded", () => {
     const header = document.querySelector(".site-header");
+    const sidebar = document.querySelector(".site-sidebar");
+    const toggle = document.querySelector("[data-sidebar-toggle]");
     const search = header.querySelector("[data-open-search]");
-    const pin = header.querySelector("[data-site-pin]");
     const dialog = document.querySelector(".site-quick-search");
-    const menu = header.querySelector(".site-menu");
-    const pinKey = "leida-nav-mode";
 
-    function setPinned(pinned) {
-      header.dataset.pinned = String(pinned);
-      pin.setAttribute("aria-pressed", String(pinned));
+    function label(selector, state, title) {
+      document.querySelectorAll(selector).forEach(button => {
+        button.hidden = false;
+        button.dataset.current = state;
+        button.title = title;
+        button.setAttribute("aria-label", title);
+      });
     }
 
-    try {
-      setPinned(localStorage.getItem(pinKey) === "fixed");
-    } catch {
-      setPinned(false);
+    function render() {
+      paint();
+      const open = root.dataset.sidebar === "open";
+      label("[data-appearance]", appearance, text.appearance[appearance]);
+      label("[data-site-pin]", pin, text.pin[pin]);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.title = open ? text.close : text.open;
+      toggle.setAttribute("aria-label", toggle.title);
+      if (pin === "fixed") root.dataset.headerHidden = "false";
     }
-    pin.addEventListener("click", () => {
-      const pinned = pin.getAttribute("aria-pressed") === "false";
-      setPinned(pinned);
-      try {
-        localStorage.setItem(pinKey, pinned ? "fixed" : "auto");
-      } catch {
-        // Apply the setting for this page even without storage.
-      }
+
+    render();
+    system.addEventListener("change", render);
+    narrow.addEventListener("change", () => {
+      drawerOpen = false;
+      render();
     });
+
+    document.querySelectorAll("[data-appearance]").forEach(button => button.addEventListener("click", () => {
+      appearance = {system: "light", light: "dark", dark: "system"}[appearance];
+      write("leida-appearance", appearance);
+      render();
+    }));
+    document.querySelectorAll("[data-site-pin]").forEach(button => button.addEventListener("click", () => {
+      pin = pin === "fixed" ? "auto" : "fixed";
+      write("leida-nav-mode", pin);
+      render();
+    }));
+
+    function setSidebar(open) {
+      if (narrow.matches) {
+        drawerOpen = open;
+      } else {
+        wideSidebar = open ? "open" : "closed";
+        write("leida-sidebar", wideSidebar);
+      }
+      render();
+      if (narrow.matches) (open ? sidebar : toggle).focus({preventScroll: true});
+    }
+
+    toggle.addEventListener("click", () => setSidebar(root.dataset.sidebar !== "open"));
+    document.querySelector("[data-sidebar-close]").addEventListener("click", () => setSidebar(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && drawerOpen && !dialog.open) setSidebar(false);
+    });
+
+    let last = scrollY;
+    addEventListener("scroll", () => {
+      const now = scrollY;
+      if (Math.abs(now - last) < 5) return;
+      const busy = drawerOpen || dialog.open || header.querySelector(":focus-visible");
+      root.dataset.headerHidden = String(pin === "auto" && !busy && now > 96 && now > last);
+      last = now;
+    }, {passive: true});
+    header.addEventListener("focusin", () => { root.dataset.headerHidden = "false"; });
 
     function openSearch() {
       const input = document.querySelector(".md-main .site-search-form input");
       if (input) {
         input.focus();
       } else if (!dialog.open) {
-        menu.open = false;
         dialog.showModal();
       }
     }
@@ -94,21 +146,6 @@
           || event.altKey || dialog.open || event.target.closest("input, textarea, select, [contenteditable]")) return;
       event.preventDefault();
       openSearch();
-    });
-    const summary = menu.querySelector("summary");
-    const close = () => {
-      menu.open = false;
-      summary.focus();
-    };
-    menu.querySelector("[data-close-menu]").addEventListener("click", close);
-    menu.addEventListener("toggle", () => {
-      if (menu.open) menu.querySelector(".site-menu__panel a").focus();
-    });
-    menu.addEventListener("keydown", event => {
-      if (menu.open && event.key === "Escape") {
-        event.preventDefault();
-        close();
-      }
     });
   });
 })();

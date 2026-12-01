@@ -5,6 +5,8 @@ from email.utils import format_datetime
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import posixpath
+import re
 from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
 
@@ -25,6 +27,15 @@ _posts = {"zh": [], "en": []}
 _alternates = {}
 _topics = {}
 _series = {}
+_courses = {}
+
+# Fenced code, inline code and math keep their double brackets.
+_LITERAL = re.compile(
+    r"(?P<fence>^[ >\t]*(?P<mark>`{3,}|~{3,}).*?^[ >\t]*(?P=mark)[ \t]*$)"
+    r"|(?P<tick>`+)(?!`).+?(?<!`)(?P=tick)(?!`)|\$\$.+?\$\$|\$[^$\n]+\$",
+    re.S | re.M,
+)
+_WIKILINK = re.compile(r"(?<!!)\[\[([^\[\]|#\n]*)(#[^\[\]|\n]+)?(?:\\?\|([^\[\]\n]+))?\]\]")
 
 
 class _PlainText(HTMLParser):
@@ -65,8 +76,35 @@ def on_nav(nav, *, config, files):
     return nav
 
 
+def on_page_markdown(markdown, *, page, config, files):
+    """Turn [[note|text]] into a link, or into plain text when the note is unpublished."""
+    if "[[" not in markdown:
+        return markdown
+    notes = {}
+    for file in files.documentation_pages():
+        name = posixpath.splitext(posixpath.basename(file.src_uri))[0]
+        notes.setdefault(name, []).append(file)
+
+    def link(match):
+        name, anchor, text = (part or "" for part in match.groups())
+        label = text or name or anchor.lstrip("#")
+        targets = notes.get(name, [])
+        if len(targets) > 1:
+            raise PluginError(f"Ambiguous wikilink {name!r} in {page.file.src_uri}")
+        if not targets:
+            return label
+        path = posixpath.relpath(targets[0].src_uri, posixpath.dirname(page.file.src_uri) or ".")
+        return f"[{label}](<{path}>)"
+
+    parts, end = [], 0
+    for literal in _LITERAL.finditer(markdown):
+        parts += [_WIKILINK.sub(link, markdown[end:literal.start()]), literal.group()]
+        end = literal.end()
+    return "".join(parts) + _WIKILINK.sub(link, markdown[end:])
+
+
 def on_env(env, *, config, files):
-    global _pages, _posts, _alternates, _topics, _series
+    global _pages, _posts, _alternates, _topics, _series, _courses
     _pages = {
         file.page.url: file.page
         for file in files.documentation_pages() if file.page is not None
@@ -104,6 +142,12 @@ def on_env(env, *, config, files):
             _series.setdefault(post.url, []).append({
                 "title": topic.title, "url": topic.url, "next": following
             })
+    _courses = {}
+    for url, item in _pages.items():
+        if item.meta.get("template") == "course.html":
+            _courses.setdefault(posixpath.dirname(item.file.src_uri), []).append(item)
+    for lessons in _courses.values():
+        lessons.sort(key=lambda item: item.file.src_uri)
     return env
 
 
@@ -130,9 +174,19 @@ def on_page_context(context, *, page, config, nav):
     context["english_posts"] = _posts["en"]
     context["topic_posts"] = _topics.get(page.url, [])
     context["article_series"] = _series.get(page.url, [])
+    lessons = _courses.get(posixpath.dirname(page.file.src_uri), []) if page in sum(_courses.values(), []) else []
+    position = lessons.index(page) if lessons else 0
+    context["course_pages"] = lessons
+    context["course_title"] = page.meta.get("course", "课程")
+    context["course_previous"] = lessons[position - 1] if position else None
+    context["course_next"] = lessons[position + 1] if position + 1 < len(lessons) else None
     context["article_links"] = []
+    context["article_older"] = context["article_newer"] = None
     if page.meta.get("published_at"):
         posts = _posts[_language(page.url)]
+        position = posts.index(page)
+        context["article_newer"] = posts[position - 1] if position else None
+        context["article_older"] = posts[position + 1] if position + 1 < len(posts) else None
         categories = set(page.meta.get("categories", []))
         topic = page.meta.get("topic")
         if categories or topic:
@@ -179,7 +233,7 @@ def on_post_build(config):
     for result in index["docs"]:
         url, separator, fragment = result["location"].partition("#")
         page = _pages.get(url)
-        if page is None or not (page.meta.get("published_at") or url.startswith(("topics/", "en/topics/"))):
+        if page is None or not (page.meta.get("published_at") or url.startswith(("courses/", "topics/", "en/topics/"))):
             continue
         if url not in catalog:
             published = page.meta.get("published_at")

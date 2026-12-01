@@ -1,28 +1,29 @@
 {% extends "main.html" %}
-{% block content %}
-  {% if page.meta.photos %}
-    <div class="profile-layout">
-      <div>{{ page.content }}</div>
-      <div class="profile-photos" data-profile-photos>
-        <div class="profile-photos__track" tabindex="0" aria-label="{{ 'Photos' if lang.t('language') == 'en' else '照片' }}">
-          {% for photo in page.meta.photos %}
-            <figure>
-              <img src="{{ photo.src | url }}" alt="{{ photo.alt | e }}" width="{{ photo.width }}" height="{{ photo.height }}"{% if not loop.first %} loading="lazy"{% endif %}>
-              {% if photo.caption %}<figcaption>{{ photo.caption | e }}</figcaption>{% endif %}
-            </figure>
-          {% endfor %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {% if page.meta.photos %}
+      {% set cover = page.meta.photos[0] %}
+      <div class="profile">
+        <div class="profile__cover">
+          <img src="{{ cover.src | url }}" alt="{{ cover.alt | e }}" width="{{ cover.width }}" height="{{ cover.height }}"
+            {% if cover.focus %}style="object-position: {{ cover.focus | e }}"{% endif %}>
         </div>
-        {% if page.meta.photos | length > 1 %}
-          <div class="profile-photos__controls" hidden>
-            <button type="button" data-photo-prev>{{ "Previous photo" if lang.t('language') == 'en' else "上一张" }}</button>
-            <span data-photo-position aria-live="polite"></span>
-            <button type="button" data-photo-next>{{ "Next photo" if lang.t('language') == 'en' else "下一张" }}</button>
-          </div>
-          <script defer src="{{ 'javascripts/profile-photos.js' | url }}"></script>
-        {% endif %}
+        <article class="profile__text md-typeset">
+          {{ page.content }}
+          {% if page.meta.photos | length > 1 %}
+            <div class="profile__photos">
+              {% for photo in page.meta.photos[1:] %}
+                <figure>
+                  <img src="{{ photo.src | url }}" alt="{{ photo.alt | e }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
+                  {% if photo.caption %}<figcaption>{{ photo.caption | e }}</figcaption>{% endif %}
+                </figure>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
       </div>
-    </div>
-  {% else %}
-    {{ page.content }}
-  {% endif %}
+    {% else %}
+      <article class="md-content__inner md-typeset">{{ page.content }}</article>
+    {% endif %}
+  </div>
 {% endblock %}

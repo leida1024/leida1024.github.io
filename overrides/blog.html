@@ -5,10 +5,17 @@
   {% set is_timeline_archive = page.url.startswith("timeline/") %}
   <div class="md-content" data-md-component="content">
     <div class="md-content__inner{% if is_home %} home-feed{% endif %}">
+      {% if is_home and page.meta.photo %}
+        <div class="home-photo">
+          <img src="{{ page.meta.photo.src | url }}" alt="{{ page.meta.photo.alt | e }}"
+            width="{{ page.meta.photo.width }}" height="{{ page.meta.photo.height }}">
+        </div>
+      {% endif %}
+      {% if is_category %}{% include "partials/category-path.html" %}{% endif %}
       <header class="md-typeset">
         {% if is_category %}
           <h1>{{ config.extra.category_labels.get(page.title, page.title) }}</h1>
-          <p><a href="{{ 'category/' | url }}">全部分类</a> · {{ posts | length }} 篇</p>
+          <p>{{ posts | length }} 篇</p>
           <label class="category-switch">
             <span>切换分类</span>
             <select onchange="location.href = this.value">

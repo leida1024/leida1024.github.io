@@ -8,6 +8,11 @@
   {% endif %}
 {% endblock %}
 {% block extrahead %}
+  {% if page and page.content and 'class="arithmatex"' in page.content %}
+    <link rel="stylesheet" href="{{ 'assets/katex/katex.min.css' | url }}">
+    <script defer src="{{ 'assets/katex/katex.min.js' | url }}"></script>
+    <script defer src="{{ 'javascripts/math.js' | url }}"></script>
+  {% endif %}
   {% if alternate_page %}
     <link rel="alternate" hreflang="{{ lang.t('language') }}" href="{{ page.canonical_url }}">
     <link rel="alternate" hreflang="{{ 'zh' if lang.t('language') == 'en' else 'en' }}" href="{{ alternate_page.canonical_url }}">

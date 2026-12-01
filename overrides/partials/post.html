@@ -6,15 +6,15 @@
       <ul class="md-meta__list">
         <li class="md-meta__item">
           {% if not is_home %}发布于{% endif %}
-          <time datetime="{{ post.meta.published_at }}">
-            {{- post.meta.published_at.strftime("%Y-%m-%d") if is_home else post.meta.published_at | date -}}
+          <time datetime="{{ post.meta.published_at }}" title="{{ post.meta.published_at | date }}">
+            {{- post.meta.published_at.strftime("%Y-%m-%d") -}}
           </time>
         </li>
-        {% if not is_home and post.meta.updated_at and post.meta.updated_at != post.meta.published_at %}
+        {% if not is_home and post.meta.updated_at and post.meta.updated_at.date() != post.meta.published_at.date() %}
           <li class="md-meta__item">
             更新于
-            <time datetime="{{ post.meta.updated_at }}">
-              {{- post.meta.updated_at | date -}}
+            <time datetime="{{ post.meta.updated_at }}" title="{{ post.meta.updated_at | date }}">
+              {{- post.meta.updated_at.strftime("%Y-%m-%d") -}}
             </time>
           </li>
         {% endif %}

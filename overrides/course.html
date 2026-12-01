@@ -1,0 +1,26 @@
+{% extends "main.html" %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="site-article-layout">
+      <article class="md-content__inner md-typeset site-article">
+        <p class="site-kicker">{{ course_title }}</p>
+        {% set headings = page.toc %}
+        {% set first = headings | first %}
+        {% if first and first.level == 1 %}{% set headings = first.children %}{% endif %}
+        {{ page.content }}
+        <nav class="site-steps" aria-label="上一讲与下一讲">
+          {% if course_previous %}<a href="{{ course_previous.url | url }}"><small>上一讲</small>{{ course_previous.title }}</a>{% endif %}
+          {% if course_next %}<a href="{{ course_next.url | url }}" rel="next"><small>下一讲</small>{{ course_next.title }}</a>{% endif %}
+        </nav>
+      </article>
+      {% if headings %}
+        <aside class="site-desktop-toc">
+          <nav aria-label="本讲目录">
+            <strong>本讲目录</strong>
+            {% with toc = headings %}{% include "partials/site-toc.html" %}{% endwith %}
+          </nav>
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,9 +1,5 @@
 (() => {
   const initializeCategoryControls = () => {
-    const articleCategories = document.querySelector("[data-article-categories]");
-    if (articleCategories && matchMedia("(max-width: 60.99em)").matches) {
-      articleCategories.open = false;
-    }
     document.querySelectorAll("[data-category-controls]").forEach(controls => {
       if (controls.dataset.initialized === "true") return;
 
@@ -25,6 +21,16 @@
       controls.dataset.initialized = "true";
     });
   };
+
+  const showCurrentArticle = () => {
+    const current = document.querySelector(".site-sidebar .tree-group [aria-current=page]");
+    const sidebar = current?.closest(".site-sidebar");
+    // The narrow drawer starts with the site sections, so leave it at the top.
+    if (!sidebar || matchMedia("(max-width: 60.99em)").matches) return;
+    const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+    if (offset > sidebar.clientHeight * 0.8) sidebar.scrollTop += offset - sidebar.clientHeight / 2;
+  };
+  document.addEventListener("DOMContentLoaded", showCurrentArticle);
 
   if (typeof document$ !== "undefined") {
     document$.subscribe(initializeCategoryControls);

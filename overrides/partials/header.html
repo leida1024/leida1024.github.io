@@ -5,47 +5,66 @@
   ("", "Home" if english else "主页", current == root),
   ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
   ("category/", "Categories" if english else "分类", current.startswith(root ~ "category/")),
-  ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/") or current == root ~ "archive/")
+  ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/") or current == root ~ "archive/"),
+  ("about/", "About" if english else "关于", current == root ~ "about/")
 ] %}
+{% set has_tree = course_pages or (not english and site_categories and page and (page.categories or current.startswith("category/"))) %}
 {% macro section_links() %}
   {% for path, label, active in links %}
     <a href="{{ (root ~ path) | url }}"{% if active %} aria-current="{{ 'page' if current == root ~ path else 'location' }}"{% endif %}>{{ label }}</a>
   {% endfor %}
 {% endmacro %}
-{% macro language_link() %}
-  {% if alternate_page or current %}
-    {% set target = alternate_page.url if alternate_page else ("" if english else "en/") %}
-    <a class="site-language" href="{{ target | url }}" hreflang="{{ 'zh' if english else 'en' }}"
-      lang="{{ 'zh' if english else 'en' }}" aria-label="{{ ('中文' if alternate_page else '中文首页') if english else ('English' if alternate_page else 'English home') }}">
-      {{ "中文" if english else "EN" }}
-    </a>
-  {% else %}
-    <a class="site-language" href="{{ 'en/' | url }}" hreflang="en" lang="en" aria-label="English home">EN</a>
-  {% endif %}
+{% macro preferences() %}
+  <button class="site-tool" type="button" data-appearance hidden>
+    <span data-state="system">{% include ".icons/material/theme-light-dark.svg" %}<b>{{ "System" if english else "跟随系统" }}</b></span>
+    <span data-state="light">{% include ".icons/material/weather-sunny.svg" %}<b>{{ "Light" if english else "浅色" }}</b></span>
+    <span data-state="dark">{% include ".icons/material/weather-night.svg" %}<b>{{ "Dark" if english else "深色" }}</b></span>
+  </button>
+  <button class="site-tool" type="button" data-site-pin hidden>
+    <span data-state="fixed">{% include ".icons/material/pin.svg" %}<b>{{ "Pinned" if english else "已固定" }}</b></span>
+    <span data-state="auto">{% include ".icons/material/pin-off-outline.svg" %}<b>{{ "Auto-hide" if english else "自动隐藏" }}</b></span>
+  </button>
+  {% set target = alternate_page.url if alternate_page else ("" if english else "en/") %}
+  <a class="site-language" href="{{ target | url }}" hreflang="{{ 'zh' if english else 'en' }}"
+    lang="{{ 'zh' if english else 'en' }}" aria-label="{{ ('中文' if alternate_page else '中文首页') if english else ('English' if alternate_page else 'English home') }}">
+    {{ "中文" if english else "EN" }}
+  </a>
 {% endmacro %}
 <script src="{{ 'javascripts/appearance.js' | url }}"></script>
 <header class="md-header site-header" data-md-component="header" id="top">
   <nav class="site-header__inner" aria-label="{{ 'Main navigation' if english else '主导航' }}">
+    <button class="site-tool site-sidebar-toggle{% if not has_tree %} site-narrow-only{% endif %}" type="button"
+      data-sidebar-toggle aria-controls="site-sidebar">
+      {% include ".icons/material/menu.svg" %}
+    </button>
     <a class="site-brand" href="{{ root | url }}">{{ "leida’s notebook" if english else "leida 的笔记本" }}</a>
     <div class="site-sections">{{ section_links() }}</div>
     <a class="site-search" href="{{ (root ~ 'search/') | url }}" aria-keyshortcuts="/" data-open-search>
       {% include ".icons/material/magnify.svg" %}<span>{{ "Search" if english else "搜索" }}</span>
     </a>
-    {% include "partials/appearance.html" %}
-    <button class="site-pin" type="button" aria-pressed="false" data-site-pin>
-      {% include ".icons/material/pin.svg" %}<span>{{ "Pin" if english else "固定" }}</span>
-    </button>
-    <div class="site-language-desktop">{{ language_link() }}</div>
-    <details class="site-menu">
-      <summary>{% include ".icons/material/menu.svg" %}<span>{{ "Menu" if english else "菜单" }}</span></summary>
-      <div class="site-menu__panel">
-        {{ section_links() }}
-        {{ language_link() }}
-        <button type="button" data-close-menu>{{ "Close" if english else "关闭" }}</button>
-      </div>
-    </details>
+    <div class="site-preferences">{{ preferences() }}</div>
   </nav>
 </header>
+<aside class="site-sidebar{% if not has_tree %} site-narrow-only{% endif %}" id="site-sidebar"
+  aria-label="{{ 'Sidebar' if english else '侧栏' }}" tabindex="-1">
+  <nav class="site-sidebar__sections" aria-label="{{ 'Sections' if english else '站点栏目' }}">{{ section_links() }}</nav>
+  <div class="site-sidebar__preferences">{{ preferences() }}</div>
+  {% if course_pages %}
+    <nav class="course-tree" aria-label="课程目录">
+      <strong>{{ course_title }}</strong>
+      <ol>
+        {% for lesson in course_pages %}
+          <li><a href="{{ lesson.url | url }}"{% if lesson == page %} aria-current="page"{% endif %}>{{ lesson.meta.short_title or lesson.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  {% elif has_tree %}
+    <nav class="article-categories" aria-label="按分类浏览文章" data-category-tree>
+      {% include "partials/category-sidebar.html" %}
+    </nav>
+  {% endif %}
+</aside>
+<div class="site-backdrop" data-sidebar-close></div>
 <dialog class="site-quick-search" aria-labelledby="quick-search-title">
   <div class="quick-search-heading">
     <h2 id="quick-search-title">{{ "Search" if english else "搜索" }}</h2>

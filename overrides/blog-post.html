@@ -4,25 +4,18 @@
   {% set timeline = "en/timeline/" if english else "timeline/" %}
   <div class="md-content" data-md-component="content">
     <div class="site-article-layout">
-      {% if not english and site_categories %}
-        <details class="article-categories" data-article-categories data-category-tree open>
-          <summary><strong>所有分类</strong><span class="category-open">展开</span><span class="category-close">收起</span></summary>
-          <nav aria-label="按分类浏览文章">
-            {% include "partials/category-sidebar.html" %}
-          </nav>
-        </details>
-      {% endif %}
       <article class="md-content__inner md-typeset site-article">
-        <a class="site-back" href="{{ timeline | url }}">{{ "Timeline" if english else "时间线" }}</a>
+        {% if english %}
+          <a class="site-back" href="{{ timeline | url }}">Timeline</a>
+        {% else %}
+          {% include "partials/category-path.html" %}
+        {% endif %}
         <h1>{{ page.title }}</h1>
         <div class="article-timebar">
-          <span>{{ "Published" if english else "发布于" }} <time datetime="{{ page.meta.published_at }}">{{ page.meta.published_at.strftime("%Y-%m-%d") }}</time></span>
-          {% if page.meta.updated_at and page.meta.updated_at != page.meta.published_at %}
-            <span>{{ "Updated" if english else "更新于" }} <time datetime="{{ page.meta.updated_at }}">{{ page.meta.updated_at.strftime("%Y-%m-%d") }}</time></span>
+          <span>{{ "Published" if english else "发布于" }} <time datetime="{{ page.meta.published_at }}" title="{{ page.meta.published_at | date }}">{{ page.meta.published_at.strftime("%Y-%m-%d") }}</time></span>
+          {% if page.meta.updated_at and page.meta.updated_at.date() != page.meta.published_at.date() %}
+            <span>{{ "Updated" if english else "更新于" }} <time datetime="{{ page.meta.updated_at }}" title="{{ page.meta.updated_at | date }}">{{ page.meta.updated_at.strftime("%Y-%m-%d") }}</time></span>
           {% endif %}
-          {% for category in page.categories %}
-            <a href="{{ category.url | url }}">{{ config.extra.category_labels.get(category.title, category.title) }}</a>
-          {% endfor %}
           {% if alternate_page %}
             <a href="{{ alternate_page.url | url }}" lang="{{ 'zh' if english else 'en' }}">{{ "中文原文" if english else "English" }}</a>
           {% endif %}
@@ -38,6 +31,12 @@
         {% endif %}
         {{ page.content }}
         {% if not english %}{% include "partials/article-history.html" %}{% endif %}
+        {% if article_older or article_newer %}
+          <nav class="site-steps" aria-label="{{ 'Previous and next article' if english else '上一篇与下一篇' }}">
+            {% if article_older %}<a href="{{ article_older.url | url }}" rel="prev"><small>{{ "Previous" if english else "上一篇" }}</small>{{ article_older.title }}</a>{% endif %}
+            {% if article_newer %}<a href="{{ article_newer.url | url }}" rel="next"><small>{{ "Next" if english else "下一篇" }}</small>{{ article_newer.title }}</a>{% endif %}
+          </nav>
+        {% endif %}
         {% for series in article_series %}
           <nav class="site-article-end" aria-label="{{ series.title }}">
             <a href="{{ series.url | url }}">{{ series.title }}</a>
@@ -53,7 +52,12 @@
           </section>
         {% endif %}
         <nav class="site-article-end" aria-label="{{ 'Reading navigation' if english else '阅读导航' }}">
-          <a href="{{ timeline | url }}">{{ "Back to timeline" if english else "返回时间线" }}</a>
+          {% if english %}
+            <a href="{{ timeline | url }}">Back to timeline</a>
+          {% else %}
+            {% set back = page.categories | first %}
+            <a href="{{ back.url | url }}">返回{{ config.extra.category_labels.get(back.title, back.title) }}分类</a>
+          {% endif %}
           <a href="#top">{{ "Back to top" if english else "返回顶部" }}</a>
         </nav>
         {% include "partials/comments.html" %}

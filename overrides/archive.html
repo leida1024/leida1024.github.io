@@ -1,7 +1,6 @@
 {% extends "main.html" %}
 {% block content %}
   {{ page.content }}
-  {% include "partials/archive-links.html" %}
   <nav class="archive-years" aria-label="年份">
     {% for year in timeline_years %}<a href="#year-{{ year.year }}">{{ year.year }}</a>{% endfor %}
   </nav>

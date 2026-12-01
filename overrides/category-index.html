@@ -1,7 +1,6 @@
 {% extends "main.html" %}
 {% block content %}
   {{ page.content }}
-  {% include "partials/archive-links.html" %}
   <nav class="category-index" aria-label="全部分类">
     {% for category in site_categories %}
       <a href="{{ category.url | url }}">
