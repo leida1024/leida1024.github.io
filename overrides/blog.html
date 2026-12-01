@@ -38,7 +38,7 @@
         {% set posts = (posts | sort(reverse=true, attribute="meta.published_at"))[:6] %}
       {% endif %}
       {% for post in posts %}
-        {% include "partials/home-post.html" if is_home else "partials/post.html" %}
+        {% include "partials/home-post.html" %}
       {% endfor %}
       {% if is_home %}
         <div class="home-more md-typeset"><a href="{{ 'timeline/' | url }}">查看全部文章 →</a></div>
