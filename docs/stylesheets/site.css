@@ -12,6 +12,8 @@
   --site-header-height: 64px;
   --site-sidebar-width: 272px;
   --site-width: 760px;
+  /* Margin, padding and leading space above .md-content__inner */
+  --site-top: 2.6rem;
   --site-article: 720px;
   --site-article-wide: 820px;
 }
@@ -414,7 +416,9 @@ body {
 .site-article .katex { font-size: 1.08em; }
 
 /* Breadcrumb: lines up with the text below it */
-.md-content > .md-path { max-width: var(--site-width); margin: 0.95rem auto -1.4rem; padding-inline: 24px; }
+/* A breadcrumb sits outside the text column on some pages. Both kinds put the title at the same height. */
+.md-path { padding-top: 0; }
+.md-content > .md-path { max-width: var(--site-width); margin: var(--site-top) auto calc(0.5rem - var(--site-top)); padding-inline: 24px; }
 .md-content__inner .md-path { margin: 0 0 0.5rem; }
 [dir] .md-content .md-path .md-path__list { display: flex; flex-wrap: wrap; gap: 0 0.2rem; margin: 0; padding: 0; }
 [dir] .md-content .md-path .md-path__item { margin: 0; white-space: nowrap; font-size: 0.7rem; line-height: 1.6; }
@@ -596,7 +600,7 @@ body {
   .site-article-layout:has(.site-desktop-toc) {
     grid-template-columns: minmax(0, var(--site-article)) minmax(0, 170px);
   }
-  .site-desktop-toc { display: block; position: sticky; top: 86px; align-self: start; margin-top: 3.4rem; }
+  .site-desktop-toc { display: block; position: sticky; top: 86px; align-self: start; margin-top: 2.2rem; }
   .site-article .site-mobile-toc { display: none; }
 }
 
@@ -628,7 +632,8 @@ body {
 }
 
 @media (max-width: 42em) {
-  :root { --site-header-height: 56px; }
+  :root { --site-header-height: 56px; --site-top: 2rem; }
+  .md-content > .md-path { padding-inline: 18px; }
   .site-footer__inner, .md-content__inner, .md-content__inner.home-feed { padding-inline: 18px; }
   .md-content__inner, .md-content__inner.home-feed { padding-top: 0.65rem; }
   .site-footer__inner small { width: 100%; }

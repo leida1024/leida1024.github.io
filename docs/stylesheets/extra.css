@@ -245,6 +245,8 @@ html {
 }
 
 .md-typeset .timeline-tree details > summary::before {
+  -webkit-mask-image: none;
+  mask-image: none;
   position: static;
   flex: 0 0 auto;
   width: 0.75rem;
