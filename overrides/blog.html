@@ -12,6 +12,7 @@
         </div>
       {% endif %}
       {% if is_category %}{% include "partials/category-path.html" %}{% endif %}
+      {% if is_timeline_archive %}{% include "partials/timeline-path.html" %}{% endif %}
       <header class="md-typeset">
         {% if is_category %}
           <h1>{{ config.extra.category_labels.get(page.title, page.title) }}</h1>
