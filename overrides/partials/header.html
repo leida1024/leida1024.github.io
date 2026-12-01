@@ -4,6 +4,7 @@
 {% set links = [
   ("", "Home" if english else "主页", current == root),
   ("courses/llm/", "课程", current.startswith("courses/")),
+  ("moments/", "动态", current.startswith("moments/")),
   ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
   ("category/", "Categories" if english else "分类", current.startswith(root ~ "category/")),
   ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/")),
@@ -11,7 +12,7 @@
 ] %}
 {% set has_tree = course_pages or (not english and site_categories and page and (page.categories or current.startswith("category/"))) %}
 {% macro section_links() %}
-  {% for path, label, active in links if not (english and path.startswith("courses/")) %}
+  {% for path, label, active in links if not (english and path.startswith(("courses/", "moments/"))) and (has_moments or path != "moments/") %}
     <a href="{{ (root ~ path) | url }}"{% if active %} aria-current="{{ 'page' if current == root ~ path else 'location' }}"{% endif %}>{{ label }}</a>
   {% endfor %}
 {% endmacro %}

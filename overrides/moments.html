@@ -1,0 +1,52 @@
+{% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'stylesheets/moments.css' | url }}">
+{% endblock %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="moments" data-moments data-view="feed">
+      <header class="moments__head">
+        <h1>动态</h1>
+        <div class="moments__views" role="group" aria-label="查看方式">
+          <button type="button" data-view-button="feed" aria-pressed="true">列表</button>
+          <button type="button" data-view-button="wall" aria-pressed="false">照片墙</button>
+        </div>
+      </header>
+
+      {% for month in moments_months %}
+        <section class="moments__month" aria-labelledby="m-{{ month.id }}">
+          <h2 id="m-{{ month.id }}">{{ month.name }}</h2>
+          {% for post in month.posts %}
+            <article class="moment" id="{{ post.id }}">
+              <a class="moment__date" href="#{{ post.id }}" aria-label="{{ post.date }}">
+                <b>{{ post.day }}</b><span>{{ post.weekday }}</span>
+              </a>
+              <div class="moment__body">
+                {% if post.html %}<p class="moment__text">{{ post.html }}</p>{% endif %}
+                {% if post.photos %}
+                  <div class="moment__photos" data-count="{{ post.photos | length }}">
+                    {% for photo in post.photos %}
+                      <a href="{{ photo.src | url }}" data-photo data-caption="{{ post.text | e }}" data-date="{{ post.date }}">
+                        <img src="{{ photo.src | url }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if post.article %}<p class="moment__article">全文：<a href="{{ post.article.url | url }}">{{ post.article.title }}</a></p>{% endif %}
+                <p class="moment__meta"><time datetime="{{ post.date }}T{{ post.time }}:00+08:00">{{ post.time }}</time>{% if post.place %}<span>{{ post.place | e }}</span>{% endif %}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+    <dialog class="lightbox" aria-label="查看照片">
+      <button type="button" class="lightbox__close" data-close aria-label="关闭">×</button>
+      <button type="button" class="lightbox__step" data-step="-1" aria-label="上一张">‹</button>
+      <figure><img alt=""><figcaption><span data-caption></span><small data-position></small></figcaption></figure>
+      <button type="button" class="lightbox__step" data-step="1" aria-label="下一张">›</button>
+    </dialog>
+    <script defer src="{{ 'javascripts/moments.js' | url }}"></script>
+  </div>
+{% endblock %}

@@ -47,6 +47,7 @@ nav:
 
 hooks:
   - hooks.py
+  - moments.py
 
 plugins:
   - blog:
