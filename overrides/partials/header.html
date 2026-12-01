@@ -5,7 +5,7 @@
   ("", "Home" if english else "主页", current == root),
   ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
   ("category/", "Categories" if english else "分类", current.startswith(root ~ "category/")),
-  ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/") or current == root ~ "archive/"),
+  ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/")),
   ("about/", "About" if english else "关于", current == root ~ "about/")
 ] %}
 {% set has_tree = course_pages or (not english and site_categories and page and (page.categories or current.startswith("category/"))) %}

@@ -380,9 +380,7 @@ body {
 .md-typeset .site-kicker { margin: 0; color: var(--site-muted); font-size: 0.7rem; }
 
 .site-article :is(h2, h3, h4),
-.site-article summary,
-.archive-year,
-.archive-month {
+.site-article summary {
   scroll-margin-top: calc(var(--site-header-height) + 14px);
 }
 
@@ -445,7 +443,7 @@ body {
 [data-md-color-scheme="slate"] .site-article img[src$=".svg"] { background: #f7f9f8; }
 .md-typeset img { border: 0; }
 
-.md-typeset :is(.admonition, details):not(.archive-month, .site-mobile-toc, .article-history, .timeline-tree details) {
+.md-typeset :is(.admonition, details):not(.site-mobile-toc, .article-history, .timeline-tree details) {
   padding: 0.1rem 1rem;
   border: 0;
   border-radius: 6px;
@@ -454,7 +452,7 @@ body {
   color: inherit;
   font-size: 0.78rem;
 }
-.md-typeset :is(.admonition, details):not(.archive-month, .site-mobile-toc, .article-history, .timeline-tree details) > :is(.admonition-title, summary) {
+.md-typeset :is(.admonition, details):not(.site-mobile-toc, .article-history, .timeline-tree details) > :is(.admonition-title, summary) {
   margin: 0;
   padding: 0.55rem 1.2rem 0.4rem 0;
   border: 0;
@@ -463,14 +461,14 @@ body {
 }
 .md-typeset .admonition > .admonition-title::before { display: none; }
 .md-typeset .admonition-title + * { margin-top: 0; }
-.md-typeset :is(.admonition.quote, details.quote):not(.archive-month) {
+.md-typeset :is(.admonition.quote, details.quote) {
   border-radius: 0;
   border-left: 2px solid var(--site-rule);
   background: none;
   color: var(--site-muted);
   font-size: 0.72rem;
 }
-.md-typeset details:not(.archive-month, .site-mobile-toc, .article-history, .timeline-tree details) > summary::before { display: none; }
+.md-typeset details:not(.site-mobile-toc, .article-history, .timeline-tree details) > summary::before { display: none; }
 .md-typeset blockquote { border-color: var(--site-rule); }
 
 .site-steps {
@@ -487,21 +485,18 @@ body {
 .site-steps [rel="next"] { grid-column: 2; text-align: right; }
 
 .site-article-end,
-.archive-years {
+.timeline-years {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.1rem;
 }
 
-.archive-years a {
+.timeline-years a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
-.archive-year h2 { margin-bottom: 0.25rem; }
-
-.md-typeset details.archive-month,
 .md-typeset details.site-mobile-toc {
   margin: 0;
   padding: 0;
@@ -511,17 +506,13 @@ body {
   font: inherit;
 }
 
-.md-typeset :is(.archive-month, .site-mobile-toc) summary {
+.md-typeset .site-mobile-toc summary {
   margin: 0;
   padding: 0.45rem 0.3rem 0.45rem 1.15rem;
   border-bottom: 1px solid var(--site-rule);
   background: none;
 }
 
-.md-typeset :is(.archive-month, .site-mobile-toc) summary::before { left: 0; }
-.archive-month small,
-.archive-month time { color: var(--site-muted); font-size: 0.72rem; }
-.archive-month li time { display: inline-block; min-width: 2.5rem; margin-right: 0.4rem; }
 
 .category-switch { display: inline-block; margin-bottom: 1.4rem; font-size: 0.75rem; }
 .category-switch select { margin-inline-start: 0.45rem; min-height: 44px; }
