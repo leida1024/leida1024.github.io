@@ -2,6 +2,9 @@
 
 {% block content %}
   {{ page.content }}
+  <nav class="archive-years" aria-label="年份">
+    {% for year in timeline_years %}<a href="#year-{{ year.year }}">{{ year.year }}</a>{% endfor %}
+  </nav>
   <div class="category-tree-controls timeline-tree-controls" data-timeline-controls>
     <button type="button" data-timeline-expand title="展开全部年份和月份">
       {% include ".icons/material/arrow-expand-all.svg" %}
@@ -14,14 +17,15 @@
   </div>
   <nav class="timeline-tree" aria-label="按年份和月份浏览文章" data-timeline-tree>
     {% for year in timeline_years %}
-      <details class="timeline-tree__year" open>
+      <details id="year-{{ year.year }}" class="timeline-tree__year" open>
         <summary>
           <strong><a href="{{ year.url | url }}">{{ year.year }}</a></strong>
           <small>{{ year.count }} 篇</small>
         </summary>
+        {% set latest_year = loop.first %}
         <div class="timeline-tree__months">
           {% for month in year.months %}
-            <details class="timeline-tree__month">
+            <details id="month-{{ '%d-%02d' | format(year.year, month.month) }}" class="timeline-tree__month"{% if latest_year and loop.first %} open{% endif %}>
               <summary>
                 <span>{{ "%02d" | format(month.month) }} 月</span>
                 <small>{{ month.posts | length }} 篇</small>

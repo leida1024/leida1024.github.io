@@ -2,9 +2,10 @@
 {% set root = "en/" if english else "" %}
 {% set current = page.url | d("") %}
 {% set links = [
-  ("archive/", "Archive" if english else "归档", current.startswith(("archive/", "category/", "timeline/", "en/archive/"))),
+  ("", "Home" if english else "主页", current == root),
   ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
-  ("about/", "About" if english else "关于", current == root ~ "about/")
+  ("category/", "Categories" if english else "分类", current.startswith(root ~ "category/")),
+  ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/") or current == root ~ "archive/")
 ] %}
 {% macro section_links() %}
   {% for path, label, active in links %}
@@ -27,18 +28,29 @@
   <nav class="site-header__inner" aria-label="{{ 'Main navigation' if english else '主导航' }}">
     <a class="site-brand" href="{{ root | url }}">{{ "leida’s notebook" if english else "leida 的笔记本" }}</a>
     <div class="site-sections">{{ section_links() }}</div>
-    <a class="site-search" href="{{ (root ~ 'search/') | url }}" aria-keyshortcuts="/">
+    <a class="site-search" href="{{ (root ~ 'search/') | url }}" aria-keyshortcuts="/" data-open-search>
       {% include ".icons/material/magnify.svg" %}<span>{{ "Search" if english else "搜索" }}</span>
     </a>
+    {% include "partials/appearance.html" %}
+    <button class="site-pin" type="button" aria-pressed="false" data-site-pin>
+      {% include ".icons/material/pin.svg" %}<span>{{ "Pin" if english else "固定" }}</span>
+    </button>
     <div class="site-language-desktop">{{ language_link() }}</div>
     <details class="site-menu">
       <summary>{% include ".icons/material/menu.svg" %}<span>{{ "Menu" if english else "菜单" }}</span></summary>
       <div class="site-menu__panel">
         {{ section_links() }}
         {{ language_link() }}
-        {% include "partials/appearance.html" %}
         <button type="button" data-close-menu>{{ "Close" if english else "关闭" }}</button>
       </div>
     </details>
   </nav>
 </header>
+<dialog class="site-quick-search" aria-labelledby="quick-search-title">
+  <div class="quick-search-heading">
+    <h2 id="quick-search-title">{{ "Search" if english else "搜索" }}</h2>
+    <button type="button" data-close-search>{{ "Close" if english else "关闭" }}</button>
+  </div>
+  {% with quick_search = true %}{% include "partials/search-form.html" %}{% endwith %}
+</dialog>
+<script defer src="{{ 'javascripts/site-search.js' | url }}"></script>

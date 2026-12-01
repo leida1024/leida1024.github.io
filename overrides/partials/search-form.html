@@ -1,0 +1,13 @@
+<section data-site-search{% if quick_search %} data-quick-search{% endif %} data-language="{{ 'en' if english else 'zh' }}"
+  data-catalog="{{ 'search/catalog.json' | url }}" data-base="{{ '' | url }}">
+  <form class="site-search-form" role="search" action="{{ ('en/search/' if english else 'search/') | url }}">
+    <label>{{ "Search articles" if english else "搜索文章" }}<input name="q" type="search" autocomplete="off" required{% if quick_search %} autofocus{% endif %}></label>
+    <button type="submit">{{ "Search" if english else "搜索" }}</button>
+    <button type="reset">{{ "Clear" if english else "清除" }}</button>
+  </form>
+  <label class="site-search-scope"{% if quick_search %} hidden{% endif %}><input type="checkbox" name="all">{{ "Include both languages" if english else "搜索所有语言" }}</label>
+  <p data-search-status role="status"></p>
+  <button type="button" data-search-retry hidden>{{ "Retry" if english else "重试" }}</button>
+  <ol class="search-results" data-search-results></ol>
+  {% if quick_search %}<a data-search-all hidden>{{ "View all results" if english else "查看全部结果" }}</a>{% endif %}
+</section>

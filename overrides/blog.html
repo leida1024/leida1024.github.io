@@ -23,7 +23,7 @@
         {% else %}
           {{ page.content }}
           {% if is_timeline_archive %}
-            <p><a href="{{ ('archive/#year-' ~ page.url.split('/')[1]) | url }}">返回归档</a></p>
+            <p><a href="{{ ('timeline/#year-' ~ page.url.split('/')[1]) | url }}">返回时间线</a></p>
           {% endif %}
         {% endif %}
       </header>
@@ -34,7 +34,7 @@
         {% include "partials/home-post.html" if is_home else "partials/post.html" %}
       {% endfor %}
       {% if is_home %}
-        <div class="home-more md-typeset"><a href="{{ 'archive/' | url }}">查看全部文章 →</a></div>
+        <div class="home-more md-typeset"><a href="{{ 'timeline/' | url }}">查看全部文章 →</a></div>
         <section class="home-topics md-typeset" aria-labelledby="home-topics">
           <h2 id="home-topics">专题</h2>
           <ul>

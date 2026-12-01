@@ -42,7 +42,6 @@ nav:
       - 专题: topics/index.md
       - 搭建 Linux 工作环境: topics/linux-workstation/index.md
       - FPGA 工具与开发板笔记: topics/fpga-notes/index.md
-  - 归档: archive/index.md
   - 关于: about.md
   - 搜索: search/index.md
 

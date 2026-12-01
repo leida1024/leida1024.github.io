@@ -31,18 +31,70 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    const search = document.querySelector(".site-search");
+    const header = document.querySelector(".site-header");
+    const search = header.querySelector("[data-open-search]");
+    const pin = header.querySelector("[data-site-pin]");
+    const dialog = document.querySelector(".site-quick-search");
+    const menu = header.querySelector(".site-menu");
+    const pinKey = "leida-nav-mode";
+
+    function setPinned(pinned) {
+      header.dataset.pinned = String(pinned);
+      pin.setAttribute("aria-pressed", String(pinned));
+    }
+
+    try {
+      setPinned(localStorage.getItem(pinKey) === "fixed");
+    } catch {
+      setPinned(false);
+    }
+    pin.addEventListener("click", () => {
+      const pinned = pin.getAttribute("aria-pressed") === "false";
+      setPinned(pinned);
+      try {
+        localStorage.setItem(pinKey, pinned ? "fixed" : "auto");
+      } catch {
+        // Apply the setting for this page even without storage.
+      }
+    });
+
+    function openSearch() {
+      const input = document.querySelector(".md-main .site-search-form input");
+      if (input) {
+        input.focus();
+      } else if (!dialog.open) {
+        menu.open = false;
+        dialog.showModal();
+      }
+    }
+
+    search.setAttribute("aria-haspopup", "dialog");
+    search.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openSearch();
+    });
+    dialog.querySelector("[data-close-search]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        event.stopPropagation();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => search.focus({preventScroll: true}));
     document.addEventListener("keydown", event => {
       if (event.defaultPrevented || event.key !== "/" || event.ctrlKey || event.metaKey
-          || event.altKey || event.target.closest("input, textarea, select, [contenteditable]")) return;
-      if (!search) return;
+          || event.altKey || dialog.open || event.target.closest("input, textarea, select, [contenteditable]")) return;
       event.preventDefault();
-      const input = document.querySelector(".site-search-form input");
-      if (input) input.focus();
-      else location.href = search.href;
+      openSearch();
     });
-    const menu = document.querySelector(".site-menu");
-    if (!menu) return;
     const summary = menu.querySelector("summary");
     const close = () => {
       menu.open = false;

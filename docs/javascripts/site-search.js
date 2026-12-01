@@ -1,5 +1,6 @@
-(() => {
-  const ui = document.querySelector("[data-site-search]");
+let catalog;
+
+document.querySelectorAll("[data-site-search]").forEach(ui => {
   const form = ui.querySelector("form");
   const input = form.elements.q;
   const scope = ui.querySelector("[name=all]");
@@ -8,7 +9,7 @@
   const retry = ui.querySelector("[data-search-retry]");
   const english = ui.dataset.language === "en";
   const base = new URL(ui.dataset.base, location.href);
-  let catalog;
+  const allResults = ui.querySelector("[data-search-all]");
   let timer;
   let revision = 0;
 
@@ -88,6 +89,7 @@
     const request = ++revision;
     const words = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
     results.replaceChildren();
+    if (allResults) allResults.hidden = true;
     retry.hidden = true;
     if (!words.length) {
       status.textContent = "";
@@ -103,7 +105,14 @@
       status.textContent = matches.length
         ? (english ? `${matches.length} results` : `找到 ${matches.length} 条结果`)
         : (english ? "No results. Try a shorter query." : "没有找到结果。试试更短的关键词。");
-      results.replaceChildren(...matches.map(item => render(item, words)));
+      const visible = allResults ? matches.slice(0, 6) : matches;
+      results.replaceChildren(...visible.map(item => render(item, words)));
+      if (allResults && matches.length) {
+        const url = new URL(form.action);
+        url.searchParams.set("q", input.value.trim());
+        allResults.href = url.href;
+        allResults.hidden = false;
+      }
     } catch {
       if (request !== revision) return;
       status.textContent = english ? "Could not load the search index." : "搜索索引加载失败。";
@@ -112,6 +121,7 @@
   }
 
   function saveQuery() {
+    if (allResults) return;
     const url = new URL(location.href);
     url.search = new URLSearchParams([
       ...(input.value.trim() ? [["q", input.value.trim()]] : []),
@@ -143,9 +153,10 @@
     setTimeout(schedule, 0);
   });
   retry.addEventListener("click", search);
+  if (allResults) return;
   const query = new URLSearchParams(location.search);
   input.value = query.get("q") || "";
   scope.checked = query.get("all") === "1";
   if (matchMedia("(pointer: fine)").matches && !input.value) input.focus();
   search();
-})();
+});

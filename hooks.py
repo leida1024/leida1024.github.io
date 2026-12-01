@@ -15,7 +15,8 @@ from mkdocs.plugins import event_priority
 _TRANSLATED_ROUTES = {
     "": "en/",
     "about/": "en/about/",
-    "archive/": "en/archive/",
+    "timeline/": "en/timeline/",
+    "category/": "en/category/",
     "topics/": "en/topics/",
     "search/": "en/search/",
 }

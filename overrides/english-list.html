@@ -6,9 +6,14 @@
     {% for post in english_posts[:6] %}
       {% include "partials/home-post.html" %}
     {% endfor %}
-    <p><a href="{{ 'en/archive/' | url }}">View the archive →</a></p>
+    <p><a href="{{ 'en/timeline/' | url }}">View the timeline →</a></p>
   {% else %}
-    {% for year, posts in english_posts | groupby("meta.published_at.year") | reverse %}
+    {% if page.url == "en/category/" %}
+      {% set groups = english_posts | groupby("meta.topic") %}
+    {% else %}
+      {% set groups = english_posts | groupby("meta.published_at.year") | reverse %}
+    {% endif %}
+    {% for year, posts in groups %}
       <h2>{{ year }}</h2>
       <ul>
         {% for post in posts %}

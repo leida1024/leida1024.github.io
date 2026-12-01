@@ -1,20 +1,8 @@
 {% extends "main.html" %}
 {% block content %}
   {% set english = lang.t("language") == "en" %}
-  <section data-site-search data-language="{{ 'en' if english else 'zh' }}"
-    data-catalog="{{ 'search/catalog.json' | url }}" data-base="{{ '' | url }}">
-    <h1>{{ "Search" if english else "搜索" }}</h1>
-    <form class="site-search-form" role="search">
-      <label>{{ "Search articles" if english else "搜索文章" }}<input name="q" type="search" autocomplete="off" required></label>
-      <button type="submit">{{ "Search" if english else "搜索" }}</button>
-      <button type="reset">{{ "Clear" if english else "清除" }}</button>
-    </form>
-    <label class="site-search-scope"><input type="checkbox" name="all">{{ "Include both languages" if english else "搜索所有语言" }}</label>
-    <p data-search-status role="status"></p>
-    <button type="button" data-search-retry hidden>{{ "Retry" if english else "重试" }}</button>
-    <ol class="search-results" data-search-results></ol>
-    <p><a href="{{ ('en/archive/' if english else 'archive/') | url }}">{{ "Browse the archive" if english else "浏览归档" }}</a></p>
-    <noscript>{{ "Use the archive to browse articles when JavaScript is off." if english else "浏览器关闭了 JavaScript，可以从归档浏览文章。" }}</noscript>
-  </section>
-  <script defer src="{{ 'javascripts/site-search.js' | url }}"></script>
+  <h1>{{ "Search" if english else "搜索" }}</h1>
+  {% include "partials/search-form.html" %}
+  <p><a href="{{ ('en/timeline/' if english else 'timeline/') | url }}">{{ "Browse the timeline" if english else "浏览时间线" }}</a></p>
+  <noscript>{{ "Browse the timeline when JavaScript is off." if english else "浏览器关闭了 JavaScript，可以从时间线浏览文章。" }}</noscript>
 {% endblock %}

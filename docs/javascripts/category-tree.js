@@ -1,5 +1,9 @@
 (() => {
   const initializeCategoryControls = () => {
+    const articleCategories = document.querySelector("[data-article-categories]");
+    if (articleCategories && matchMedia("(max-width: 60.99em)").matches) {
+      articleCategories.open = false;
+    }
     document.querySelectorAll("[data-category-controls]").forEach(controls => {
       if (controls.dataset.initialized === "true") return;
 

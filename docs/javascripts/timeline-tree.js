@@ -6,6 +6,17 @@
       const tree = controls.nextElementSibling;
       if (!tree?.matches("[data-timeline-tree]")) return;
 
+      const revealTarget = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target?.matches("details") || !tree.contains(target)) return;
+        target.open = true;
+        const year = target.closest(".timeline-tree__year");
+        if (year) year.open = true;
+        target.scrollIntoView();
+      };
+      revealTarget();
+      window.addEventListener("hashchange", revealTarget);
+
       const setExpanded = expanded => {
         tree.querySelectorAll("details").forEach(branch => {
           branch.open = expanded;
