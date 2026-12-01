@@ -568,8 +568,9 @@ body {
 @supports (height: 100svh) { .profile-stage { --view: 100svh; } }
 .profile-stage__opening { height: var(--view); overflow: hidden; background: var(--site-tint); }
 .profile-stage__opening img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.profile-stage > .profile { min-height: var(--view); background: var(--site-paper); }
-.profile-stage > .profile > .profile__cover { margin-top: 0; }
+.profile-stage > .profile:not(.profile--two) { min-height: var(--view); }
+.profile-stage > .profile { background: var(--site-paper); }
+.profile-stage .profile__covers { margin-top: 0; }
 .profile-stage[data-motion="on"] > .profile-stage__opening {
   position: sticky;
   top: 0;
@@ -579,7 +580,7 @@ body {
 .profile-stage[data-motion="on"] > .profile-stage__opening img { width: 125%; max-width: none; transform: translateX(calc(-10% - var(--p) * 10%)); }
 .profile-stage[data-motion="on"] > .profile { position: sticky; z-index: 1; top: 0; transform: translateX(calc((1 - var(--p)) * 100%)); background: none; }
 .profile-stage[data-motion="on"] > .profile > .profile__text { background: var(--site-paper); }
-.profile-stage[data-motion="on"] > .profile > .profile__cover img {
+.profile-stage[data-motion="on"] .profile__cover:first-child img {
   --strip: 9%;
   --open: clamp(0%, calc((var(--p) - 0.08) * 1.7 * var(--strip)), var(--strip));
   -webkit-mask-image: repeating-linear-gradient(to right, #000 0 var(--open), #0000 var(--open) var(--strip));
@@ -625,12 +626,12 @@ body {
 
 @media (min-width: 52em) {
   .profile { display: grid; grid-template-columns: 2fr 3fr; }
-  .profile__cover {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    margin-top: calc(-1 * var(--site-header-height));
-  }
+  .profile__covers { margin-top: calc(-1 * var(--site-header-height)); }
+  .profile__cover { height: 100vh; }
+  .profile-stage .profile__cover { height: var(--view); }
+  /* With two photos the first leaves with the text and the last one stays. */
+  .profile__cover:last-child { position: sticky; top: 0; }
+  .profile--two { min-height: calc(2 * var(--view, 100vh)); }
   .profile__text {
     max-width: 860px;
     min-height: calc(100vh - var(--site-header-height));
@@ -638,6 +639,16 @@ body {
   }
   .profile-stage .profile__text { max-width: none; padding-top: calc(var(--site-header-height) + 3rem); }
   .profile-stage .profile__text > * { max-width: 700px; }
+
+  /* One screen beside each large photo: the words, then the small photos. Both sit in the middle of
+     theirs. Longer words take the space they need. */
+  .profile--two .profile__text { min-height: 0; padding-block: 0; }
+  .profile--two .profile__text > div:first-child {
+    min-height: var(--view, 100vh);
+    padding-block: calc(var(--site-header-height) + 1rem) 3rem;
+    align-content: center;
+  }
+  .profile--two .profile__photos { min-height: var(--view, 100vh); margin-top: 0; align-content: center; }
 }
 
 @media (min-width: 61em) {
@@ -687,6 +698,14 @@ body {
   }
 }
 
+@media (max-width: 51.99em) {
+  .profile { display: flex; flex-direction: column; }
+  .profile__covers { display: contents; }
+  .profile__cover { order: 1; aspect-ratio: 4 / 5; max-height: 66vh; width: 100%; overflow: hidden; }
+  .profile__text { order: 2; }
+  .profile__cover:nth-child(2) { order: 3; }
+}
+
 @media (max-width: 42em) {
   :root { --site-header-height: 56px; --site-top: 2rem; }
   .md-content > .md-path { padding-inline: 18px; }
@@ -698,7 +717,6 @@ body {
   .home-entry > div:not(.home-entry__category) { grid-row: 1; grid-column: 1 / -1; }
   .home-entry > time { grid-row: 2; }
 
-  .profile__cover { aspect-ratio: 4 / 5; max-height: 66vh; width: 100%; overflow: hidden; }
   .profile__text { padding-inline: 18px; }
 }
 

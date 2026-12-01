@@ -4,10 +4,13 @@
     {%- if lazy %} loading="lazy"{% endif %}{% if photo.focus %} style="object-position: {{ photo.focus | e }}"{% endif %}>
 {%- endmacro %}
 {% macro profile() %}
-  <div class="profile">
-    <div class="profile__cover">{{ image(page.meta.photos[0]) }}</div>
+  <div class="profile{% if page.meta.second %} profile--two{% endif %}">
+    <div class="profile__covers">
+      <div class="profile__cover">{{ image(page.meta.photos[0]) }}</div>
+      {% if page.meta.second %}<div class="profile__cover">{{ image(page.meta.second, lazy=true) }}</div>{% endif %}
+    </div>
     <article class="profile__text md-typeset">
-      {{ page.content }}
+      <div>{{ page.content }}</div>
       {% if page.meta.photos | length > 1 %}
         <div class="profile__photos">
           {% for photo in page.meta.photos[1:] %}
