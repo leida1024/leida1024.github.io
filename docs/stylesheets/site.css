@@ -527,13 +527,38 @@ body {
 .profile__text { padding: 1.6rem 24px 3rem; }
 .profile__photos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(160px, 40%), 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 28%), 1fr));
+  gap: clamp(0.5rem, 2vw, 1.2rem);
   margin-top: 2.4rem;
 }
 .md-typeset .profile__photos figure { width: 100%; margin: 0; }
 .profile__photos img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
 .profile__photos figcaption { margin: 0.4rem 0 0; color: var(--site-muted); font-size: 0.66rem; font-style: normal; }
+
+/* Opening: one full-screen photo. With motion on, the profile slides over it from right to left
+   while the page is pinned, and the side photo appears in strips that widen until they join. */
+.profile-stage { --p: 0; --view: 100vh; position: relative; margin-top: calc(-1 * var(--site-header-height) - 1px); overflow-x: clip; }
+@supports (height: 100svh) { .profile-stage { --view: 100svh; } }
+.profile-stage__opening { height: var(--view); overflow: hidden; background: var(--site-tint); }
+.profile-stage__opening img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-stage > .profile { min-height: var(--view); background: var(--site-paper); }
+.profile-stage > .profile > .profile__cover { margin-top: 0; }
+.profile-stage[data-motion="on"] > .profile-stage__opening {
+  position: sticky;
+  top: 0;
+  margin-bottom: calc(-1 * var(--view));
+}
+/* Wider than the window, so moving it left never uncovers the edge behind the strips. */
+.profile-stage[data-motion="on"] > .profile-stage__opening img { width: 125%; max-width: none; transform: translateX(calc(-10% - var(--p) * 10%)); }
+.profile-stage[data-motion="on"] > .profile { position: sticky; z-index: 1; top: 0; transform: translateX(calc((1 - var(--p)) * 100%)); background: none; }
+.profile-stage[data-motion="on"] > .profile > .profile__text { background: var(--site-paper); }
+.profile-stage[data-motion="on"] > .profile > .profile__cover img {
+  --strip: 9%;
+  --open: clamp(0%, calc((var(--p) - 0.08) * 1.7 * var(--strip)), var(--strip));
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 var(--open), #0000 var(--open) var(--strip));
+  mask-image: repeating-linear-gradient(to right, #000 0 var(--open), #0000 var(--open) var(--strip));
+}
+.profile-stage[data-motion="on"] > .profile-stage__travel { height: 130vh; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -584,6 +609,8 @@ body {
     min-height: calc(100vh - var(--site-header-height));
     padding: clamp(3rem, 8vh, 6rem) clamp(32px, 5vw, 80px);
   }
+  .profile-stage .profile__text { max-width: none; padding-top: calc(var(--site-header-height) + 3rem); }
+  .profile-stage .profile__text > * { max-width: 700px; }
 }
 
 @media (min-width: 61em) {

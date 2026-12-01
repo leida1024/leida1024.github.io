@@ -1,27 +1,37 @@
 {% extends "main.html" %}
+{% macro image(photo, lazy=false) -%}
+  <img src="{{ photo.src | url }}" alt="{{ photo.alt | e }}" width="{{ photo.width }}" height="{{ photo.height }}"
+    {%- if lazy %} loading="lazy"{% endif %}{% if photo.focus %} style="object-position: {{ photo.focus | e }}"{% endif %}>
+{%- endmacro %}
+{% macro profile() %}
+  <div class="profile">
+    <div class="profile__cover">{{ image(page.meta.photos[0]) }}</div>
+    <article class="profile__text md-typeset">
+      {{ page.content }}
+      {% if page.meta.photos | length > 1 %}
+        <div class="profile__photos">
+          {% for photo in page.meta.photos[1:] %}
+            <figure>
+              {{ image(photo, lazy=true) }}
+              {% if photo.caption %}<figcaption>{{ photo.caption | e }}</figcaption>{% endif %}
+            </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </article>
+  </div>
+{% endmacro %}
 {% block container %}
   <div class="md-content" data-md-component="content">
-    {% if page.meta.photos %}
-      {% set cover = page.meta.photos[0] %}
-      <div class="profile">
-        <div class="profile__cover">
-          <img src="{{ cover.src | url }}" alt="{{ cover.alt | e }}" width="{{ cover.width }}" height="{{ cover.height }}"
-            {% if cover.focus %}style="object-position: {{ cover.focus | e }}"{% endif %}>
-        </div>
-        <article class="profile__text md-typeset">
-          {{ page.content }}
-          {% if page.meta.photos | length > 1 %}
-            <div class="profile__photos">
-              {% for photo in page.meta.photos[1:] %}
-                <figure>
-                  <img src="{{ photo.src | url }}" alt="{{ photo.alt | e }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
-                  {% if photo.caption %}<figcaption>{{ photo.caption | e }}</figcaption>{% endif %}
-                </figure>
-              {% endfor %}
-            </div>
-          {% endif %}
-        </article>
+    {% if page.meta.photos and page.meta.opening %}
+      <div class="profile-stage" data-profile-stage>
+        <div class="profile-stage__opening">{{ image(page.meta.opening) }}</div>
+        {{ profile() }}
+        <div class="profile-stage__travel"></div>
       </div>
+      <script src="{{ 'javascripts/about.js' | url }}"></script>
+    {% elif page.meta.photos %}
+      {{ profile() }}
     {% else %}
       <article class="md-content__inner md-typeset">{{ page.content }}</article>
     {% endif %}
