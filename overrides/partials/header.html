@@ -35,7 +35,7 @@
   {% endif %}
 {% endmacro %}
 <script src="{{ 'javascripts/appearance.js' | url }}"></script>
-<header class="md-header site-header" data-md-component="header" id="top">
+<header class="md-header site-header" data-md-component="header">
   <nav class="site-header__inner" aria-label="{{ 'Main navigation' if english else '主导航' }}">
     <button class="site-tool site-sidebar-toggle{% if not has_tree %} site-narrow-only{% endif %}" type="button"
       data-sidebar-toggle aria-controls="site-sidebar">
@@ -69,6 +69,9 @@
   {% endif %}
 </aside>
 <div class="site-backdrop" data-sidebar-close></div>
+<button class="site-top" type="button" hidden>
+  {% include ".icons/material/arrow-up.svg" %}<span>{{ "Back to top" if english else "回到页面顶部" }}</span>
+</button>
 <dialog class="site-quick-search" aria-labelledby="quick-search-title">
   <div class="quick-search-heading">
     <h2 id="quick-search-title">{{ "Search" if english else "搜索" }}</h2>

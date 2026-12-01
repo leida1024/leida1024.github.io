@@ -101,12 +101,22 @@
       if (event.key === "Escape" && drawerOpen && !dialog.open) setSidebar(false);
     });
 
+    // Offered when the reader turns back up. #top alone would leave a mark in the address.
+    const toTop = document.querySelector(".site-top");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    toTop.addEventListener("click", event => {
+      scrollTo({top: 0, behavior: calm.matches ? "instant" : "smooth"});
+      // A keyboard press has no click count. Continue from the start of the page.
+      if (event.detail === 0) header.querySelector(".site-brand").focus({preventScroll: true});
+    });
+
     let last = scrollY;
     addEventListener("scroll", () => {
       const now = scrollY;
       if (Math.abs(now - last) < 5) return;
       const busy = drawerOpen || dialog.open || header.querySelector(":focus-visible");
       root.dataset.headerHidden = String(pin === "auto" && !busy && now > 96 && now > last);
+      toTop.hidden = !(now < last && now > 400);
       last = now;
     }, {passive: true});
     header.addEventListener("focusin", () => { root.dataset.headerHidden = "false"; });
