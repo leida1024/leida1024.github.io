@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import struct
+from urllib.parse import unquote
 
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File, InclusionLevel
@@ -96,7 +97,7 @@ def on_files(files, *, config):
 
 def on_env(env, *, config, files):
     env.globals["has_moments"] = bool(_months)
-    pages = {file.page.url: file.page for file in files.documentation_pages() if file.page is not None}
+    pages = {unquote(file.page.url): file.page for file in files.documentation_pages() if file.page is not None}
     for month in _months:
         for post in month["posts"]:
             if not post["article"]:
