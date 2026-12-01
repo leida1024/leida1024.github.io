@@ -631,7 +631,6 @@ body {
   .profile-stage .profile__cover { height: var(--view); }
   /* With two photos the first leaves with the text and the last one stays. */
   .profile__cover:last-child { position: sticky; top: 0; }
-  .profile--two { min-height: calc(2 * var(--view, 100vh)); }
   .profile__text {
     max-width: 860px;
     min-height: calc(100vh - var(--site-header-height));
