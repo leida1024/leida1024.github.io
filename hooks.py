@@ -180,23 +180,12 @@ def on_page_context(context, *, page, config, nav):
     context["course_title"] = page.meta.get("course", "课程")
     context["course_previous"] = lessons[position - 1] if position else None
     context["course_next"] = lessons[position + 1] if position + 1 < len(lessons) else None
-    context["article_links"] = []
     context["article_older"] = context["article_newer"] = None
     if page.meta.get("published_at"):
         posts = _posts[_language(page.url)]
         position = posts.index(page)
         context["article_newer"] = posts[position - 1] if position else None
         context["article_older"] = posts[position + 1] if position + 1 < len(posts) else None
-        categories = set(page.meta.get("categories", []))
-        topic = page.meta.get("topic")
-        if categories or topic:
-            context["article_links"] = [
-                item for item in posts
-                if item.url != page.url and (
-                    categories.intersection(item.meta.get("categories", []))
-                    or (topic and item.meta.get("topic") == topic)
-                )
-            ][:2]
     return context
 
 

@@ -43,14 +43,6 @@
             {% if series.next %}<a href="{{ series.next.url | url }}">下一篇：{{ series.next.title }}</a>{% endif %}
           </nav>
         {% endfor %}
-        {% if article_links %}
-          <section class="site-related">
-            <h2>{{ "Further reading" if english else "继续阅读" }}</h2>
-            <ul>
-              {% for item in article_links %}<li><a href="{{ item.url | url }}">{{ item.title }}</a></li>{% endfor %}
-            </ul>
-          </section>
-        {% endif %}
         <nav class="site-article-end" aria-label="{{ 'Reading navigation' if english else '阅读导航' }}">
           {% if english %}
             <a href="{{ timeline | url }}">Back to timeline</a>
