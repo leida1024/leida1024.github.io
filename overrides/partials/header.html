@@ -24,11 +24,13 @@
     <span data-state="fixed">{% include ".icons/material/pin.svg" %}<b>{{ "Pinned" if english else "已固定" }}</b></span>
     <span data-state="auto">{% include ".icons/material/pin-off-outline.svg" %}<b>{{ "Auto-hide" if english else "自动隐藏" }}</b></span>
   </button>
+  {% if english or config.extra.show_english %}
   {% set target = alternate_page.url if alternate_page else ("" if english else "en/") %}
   <a class="site-language" href="{{ target | url }}" hreflang="{{ 'zh' if english else 'en' }}"
     lang="{{ 'zh' if english else 'en' }}" aria-label="{{ ('中文' if alternate_page else '中文首页') if english else ('English' if alternate_page else 'English home') }}">
     {{ "中文" if english else "EN" }}
   </a>
+  {% endif %}
 {% endmacro %}
 <script src="{{ 'javascripts/appearance.js' | url }}"></script>
 <header class="md-header site-header" data-md-component="header" id="top">

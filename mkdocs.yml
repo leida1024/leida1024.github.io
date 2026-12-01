@@ -96,6 +96,8 @@ extra_javascript:
   - javascripts/toc.js
 
 extra:
+  # The English pages stay online. This shows the links to them on Chinese pages.
+  show_english: false
   category_labels:
     Network: 网络
     Software: 软件

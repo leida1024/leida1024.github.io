@@ -16,7 +16,7 @@
           {% if page.meta.updated_at and page.meta.updated_at.date() != page.meta.published_at.date() %}
             <span>{{ "Updated" if english else "更新于" }} <time datetime="{{ page.meta.updated_at }}" title="{{ page.meta.updated_at | date }}">{{ page.meta.updated_at.strftime("%Y-%m-%d") }}</time></span>
           {% endif %}
-          {% if alternate_page %}
+          {% if alternate_page and (english or config.extra.show_english) %}
             <a href="{{ alternate_page.url | url }}" lang="{{ 'zh' if english else 'en' }}">{{ "中文原文" if english else "English" }}</a>
           {% endif %}
         </div>
