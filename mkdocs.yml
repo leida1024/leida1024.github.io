@@ -93,6 +93,7 @@ extra_javascript:
   - javascripts/comments.js
   - javascripts/category-tree.js
   - javascripts/timeline-tree.js
+  - javascripts/toc.js
 
 extra:
   category_labels:

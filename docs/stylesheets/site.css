@@ -403,6 +403,7 @@ body {
 .site-desktop-toc li { padding-block: 0.2rem; }
 .site-desktop-toc strong { color: var(--site-muted); }
 .site-desktop-toc a { color: var(--site-muted); }
+.site-desktop-toc a[aria-current] { color: var(--site-link); font-weight: 700; }
 .site-desktop-toc a:hover,
 .site-mobile-toc a { color: var(--site-link); }
 .site-mobile-toc { margin: 0 0 1.2rem; }
