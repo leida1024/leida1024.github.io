@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker><marker id="arrow-D97904" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97904"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">神经元：把每个输入乘上自己的权重，再加起来</text>
+<text x="50" y="123" font-size="18" fill="#17202A" font-weight="normal" text-anchor="end"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="19.4">x</tspan><tspan dy="4.9" font-size="14.4" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">1</tspan></text>
+<circle cx="82" cy="116" r="22" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.4"/>
+<text x="82" y="121" font-size="15" fill="#17202A" font-weight="normal" text-anchor="middle">2</text>
+<text x="50" y="203" font-size="18" fill="#17202A" font-weight="normal" text-anchor="end"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="19.4">x</tspan><tspan dy="4.9" font-size="14.4" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">2</tspan></text>
+<circle cx="82" cy="196" r="22" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.4"/>
+<text x="82" y="201" font-size="15" fill="#17202A" font-weight="normal" text-anchor="middle">1</text>
+<text x="50" y="283" font-size="18" fill="#17202A" font-weight="normal" text-anchor="end"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="19.4">x</tspan><tspan dy="4.9" font-size="14.4" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">3</tspan></text>
+<circle cx="82" cy="276" r="22" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.4"/>
+<text x="82" y="281" font-size="15" fill="#17202A" font-weight="normal" text-anchor="middle">4</text>
+<text x="82" y="356" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">输入（数据）</text>
+<line x1="104" y1="116" x2="300" y2="116" stroke="#D97904" stroke-width="1.6"/>
+<rect x="209.6" y="104.0" width="24" height="22" rx="4" fill="white" stroke="#D97904" stroke-width="1.1"/>
+<text x="221.6" y="121.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">1</text>
+<line x1="104" y1="196" x2="300" y2="116" stroke="#D97904" stroke-width="1.6"/>
+<rect x="209.6" y="136.0" width="24" height="22" rx="4" fill="white" stroke="#D97904" stroke-width="1.1"/>
+<text x="221.6" y="153.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">2</text>
+<line x1="104" y1="276" x2="300" y2="116" stroke="#D97904" stroke-width="1.6"/>
+<rect x="209.6" y="168.0" width="24" height="22" rx="4" fill="white" stroke="#D97904" stroke-width="1.1"/>
+<text x="221.6" y="185.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">0</text>
+<circle cx="330" cy="116" r="30" fill="white" stroke="#D97904" stroke-width="1.4"/>
+<text x="330" y="121" font-size="20" fill="#D97904" font-weight="bold" text-anchor="middle">Σ</text>
+<path d="M362,116 L410,116" fill="none" stroke="#D97904" stroke-width="1.8" marker-end="url(#arrow-D97904)"/>
+<circle cx="436" cy="116" r="22" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.4"/>
+<text x="436" y="121" font-size="15" fill="#17202A" font-weight="bold" text-anchor="middle">4</text>
+<text x="472" y="122" font-size="16" fill="#D97904" font-weight="bold" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">y</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">1</tspan><tspan dy="-4.3"> = 1×2 + 2×1 + 0×4 = 4</tspan></text>
+<line x1="104" y1="116" x2="300" y2="286" stroke="#65727E" stroke-width="1.6"/>
+<rect x="209.6" y="206.0" width="24" height="22" rx="4" fill="white" stroke="#65727E" stroke-width="1.1"/>
+<text x="221.6" y="223.0" font-size="14" fill="#65727E" font-weight="bold" text-anchor="middle">3</text>
+<line x1="104" y1="196" x2="300" y2="286" stroke="#65727E" stroke-width="1.6"/>
+<rect x="209.6" y="238.0" width="24" height="22" rx="4" fill="white" stroke="#65727E" stroke-width="1.1"/>
+<text x="221.6" y="255.0" font-size="14" fill="#65727E" font-weight="bold" text-anchor="middle">0</text>
+<line x1="104" y1="276" x2="300" y2="286" stroke="#65727E" stroke-width="1.6"/>
+<rect x="209.6" y="270.0" width="24" height="22" rx="4" fill="white" stroke="#65727E" stroke-width="1.1"/>
+<text x="221.6" y="287.0" font-size="14" fill="#65727E" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="330" cy="286" r="30" fill="white" stroke="#65727E" stroke-width="1.4"/>
+<text x="330" y="291" font-size="20" fill="#65727E" font-weight="bold" text-anchor="middle">Σ</text>
+<path d="M362,286 L410,286" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<circle cx="436" cy="286" r="22" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.4"/>
+<text x="436" y="291" font-size="15" fill="#17202A" font-weight="bold" text-anchor="middle">10</text>
+<text x="472" y="292" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">y</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">2</tspan><tspan dy="-4.3"> = 3×2 + 0×1 + 1×4 = 10</tspan></text>
+<text x="436" y="356" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">输出</text>
+<text x="736" y="356" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">边上的小方框：权重（训练学到）</text>
+<text x="748" y="393" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

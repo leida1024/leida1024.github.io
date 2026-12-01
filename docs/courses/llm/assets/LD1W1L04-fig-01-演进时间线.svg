@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">从词向量到大语言模型</text>
+<line x1="42" y1="112" x2="718" y2="112" stroke="#9AA5AE" stroke-width="2"/>
+<circle cx="72.0" cy="112" r="7" fill="#2C6E9E"/>
+<text x="72.0" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2013</text>
+<text x="72.0" y="148" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">Word2Vec</text>
+<text x="72.0" y="170" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">静态词向量</text>
+<circle cx="140.44444444444446" cy="112" r="7" fill="#2C6E9E"/>
+<text x="140.44444444444446" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2014</text>
+<text x="140.44444444444446" y="204" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">RNN + 注意力</text>
+<text x="140.44444444444446" y="226" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">翻译时回看输入</text>
+<circle cx="345.77777777777777" cy="112" r="7" fill="#D97904"/>
+<text x="345.77777777777777" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2017</text>
+<text x="345.77777777777777" y="148" font-size="16" fill="#D97904" font-weight="bold" text-anchor="middle">Transformer</text>
+<text x="345.77777777777777" y="170" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">只用注意力</text>
+<circle cx="414.22222222222223" cy="112" r="7" fill="#2C6E9E"/>
+<text x="414.22222222222223" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2018</text>
+<text x="414.22222222222223" y="204" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">BERT / GPT-1</text>
+<text x="414.22222222222223" y="226" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">GPT-1 约 1.2 亿参数</text>
+<circle cx="482.6666666666667" cy="112" r="7" fill="#2C6E9E"/>
+<text x="482.6666666666667" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2019</text>
+<text x="482.6666666666667" y="148" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">GPT-2</text>
+<text x="482.6666666666667" y="170" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">约 15 亿参数</text>
+<circle cx="551.1111111111111" cy="112" r="7" fill="#2C6E9E"/>
+<text x="551.1111111111111" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2020</text>
+<text x="551.1111111111111" y="204" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">GPT-3</text>
+<text x="551.1111111111111" y="226" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">1750 亿参数</text>
+<circle cx="688.0" cy="112" r="7" fill="#D97904"/>
+<text x="688.0" y="94" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">2022</text>
+<text x="688.0" y="148" font-size="16" fill="#D97904" font-weight="bold" text-anchor="middle">ChatGPT</text>
+<text x="688.0" y="170" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">GPT-3.5</text>
+<text x="736" y="260" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">橙色：两个分界点</text>
+<text x="748" y="283" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

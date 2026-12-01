@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">训练：每个位置的向量都送进 LM head，各自对照一个答案</text>
+<text x="24" y="76" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">这个向量见过的文字</text>
+<text x="443" y="76" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">预测下一个 token</text>
+<text x="643" y="76" font-size="14" fill="#1B7F5A" font-weight="bold" text-anchor="middle">正确答案</text>
+<text x="24" y="111" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">Tell</text>
+<rect x="252" y="96" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="270" y="96" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="288" y="96" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="306" y="96" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<path d="M328,106 L372,106" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="376" y="91" width="134" height="30" rx="6" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="443" y="111" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">LM head → 分布</text>
+<line x1="514" y1="106" x2="574" y2="106" stroke="#1B7F5A" stroke-width="1.6"/>
+<text x="544" y="100" font-size="13" fill="#1B7F5A" font-weight="normal" text-anchor="middle">对照</text>
+<rect x="578" y="91" width="130" height="30" rx="6" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.2"/>
+<text x="643.0" y="111.0" font-size="14" fill="#1B7F5A" font-weight="normal" text-anchor="middle">me</text>
+<text x="24" y="157" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">Tell me</text>
+<rect x="252" y="142" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="270" y="142" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="288" y="142" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="306" y="142" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<path d="M328,152 L372,152" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="376" y="137" width="134" height="30" rx="6" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="443" y="157" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">LM head → 分布</text>
+<line x1="514" y1="152" x2="574" y2="152" stroke="#1B7F5A" stroke-width="1.6"/>
+<text x="544" y="146" font-size="13" fill="#1B7F5A" font-weight="normal" text-anchor="middle">对照</text>
+<rect x="578" y="137" width="130" height="30" rx="6" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.2"/>
+<text x="643.0" y="157.0" font-size="14" fill="#1B7F5A" font-weight="normal" text-anchor="middle">something</text>
+<text x="24" y="203" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">Tell me something</text>
+<rect x="252" y="188" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="270" y="188" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="288" y="188" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="306" y="188" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<path d="M328,198 L372,198" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="376" y="183" width="134" height="30" rx="6" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="443" y="203" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">LM head → 分布</text>
+<line x1="514" y1="198" x2="574" y2="198" stroke="#1B7F5A" stroke-width="1.6"/>
+<text x="544" y="192" font-size="13" fill="#1B7F5A" font-weight="normal" text-anchor="middle">对照</text>
+<rect x="578" y="183" width="130" height="30" rx="6" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.2"/>
+<text x="643.0" y="203.0" font-size="14" fill="#1B7F5A" font-weight="normal" text-anchor="middle">about</text>
+<text x="24" y="249" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">Tell me something about</text>
+<rect x="252" y="234" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="270" y="234" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="288" y="234" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="306" y="234" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<path d="M328,244 L372,244" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="376" y="229" width="134" height="30" rx="6" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="443" y="249" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">LM head → 分布</text>
+<line x1="514" y1="244" x2="574" y2="244" stroke="#1B7F5A" stroke-width="1.6"/>
+<text x="544" y="238" font-size="13" fill="#1B7F5A" font-weight="normal" text-anchor="middle">对照</text>
+<rect x="578" y="229" width="130" height="30" rx="6" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.2"/>
+<text x="643.0" y="249.0" font-size="14" fill="#1B7F5A" font-weight="normal" text-anchor="middle">llamas</text>
+<text x="24" y="295" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">Tell me something about llamas</text>
+<rect x="252" y="280" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="270" y="280" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="288" y="280" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="306" y="280" width="18" height="20" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<path d="M328,290 L372,290" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="376" y="275" width="134" height="30" rx="6" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="443" y="295" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">LM head → 分布</text>
+<line x1="514" y1="290" x2="574" y2="290" stroke="#1B7F5A" stroke-width="1.6"/>
+<text x="544" y="284" font-size="13" fill="#1B7F5A" font-weight="normal" text-anchor="middle">对照</text>
+<rect x="578" y="275" width="130" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="643.0" y="295.0" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">（不在这句里）</text>
+<text x="24" y="346" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">预测与答案差多少，就按差距调整权重。</text>
+<text x="24" y="368" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">5 个位置，4 道有答案的题，一次前向同时做完。</text>
+<text x="748" y="413" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

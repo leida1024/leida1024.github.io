@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">一次聊天请求真正送进模型的文字（示意格式）</text>
+<rect x="24" y="76" width="192" height="58" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="33" y="98" font-size="13" fill="#65727E" font-weight="normal" text-anchor="start">系统提示词</text>
+<text x="33" y="121" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">你是一个乐于助人的助手。</text>
+<rect x="220" y="76" width="112" height="58" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="229" y="98" font-size="13" fill="#65727E" font-weight="normal" text-anchor="start">历史：用户</text>
+<text x="229" y="121" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">羊驼吃什么？</text>
+<rect x="336" y="76" width="146" height="58" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="345" y="98" font-size="13" fill="#65727E" font-weight="normal" text-anchor="start">历史：助手</text>
+<text x="345" y="121" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">主要吃草和干草……</text>
+<rect x="486" y="76" width="124" height="58" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="495" y="98" font-size="13" fill="#65727E" font-weight="normal" text-anchor="start">新问题</text>
+<text x="495" y="121" font-size="14" fill="#17202A" font-weight="normal" text-anchor="start">它们住在哪里？</text>
+<rect x="624" y="90" width="30" height="30" rx="4" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.3"/>
+<rect x="658" y="90" width="30" height="30" rx="4" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.3"/>
+<rect x="692" y="90" width="30" height="30" rx="4" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.3"/>
+<rect x="726" y="90" width="30" height="30" rx="4" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.3"/>
+<text x="690" y="68" font-size="14" fill="#1B7F5A" font-weight="bold" text-anchor="middle">回答</text>
+<path d="M24,148 L24,158 L610,158 L610,148" fill="none" stroke="#2C6E9E" stroke-width="1.6"/>
+<text x="319.0" y="184" font-size="14" fill="#2C6E9E" font-weight="bold" text-anchor="middle">prefill：这一整段在 1 次前向中一起处理，</text>
+<text x="319.0" y="206" font-size="14" fill="#2C6E9E" font-weight="bold" text-anchor="middle">得到回答的第 1 个 token</text>
+<path d="M624,148 L624,158 L756,158 L756,148" fill="none" stroke="#2C6E9E" stroke-width="1.6"/>
+<text x="690" y="184" font-size="14" fill="#2C6E9E" font-weight="bold" text-anchor="middle">decode：</text>
+<text x="690" y="206" font-size="14" fill="#2C6E9E" font-weight="bold" text-anchor="middle">逐个生成</text>
+<text x="24" y="236" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">整段都计入上下文长度。真实模型用各自的对话模板，</text>
+<text x="24" y="258" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">会插入表示“谁在说话”的特殊 token。</text>
+<text x="748" y="283" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

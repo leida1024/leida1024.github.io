@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker><marker id="arrow-D97904" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97904"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">RNN：一个词一个词地读，把读过的内容记在“记忆”向量里</text>
+<rect x="36" y="64" width="158" height="44" rx="8" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="115" y="92" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">第 1 步：读 I</text>
+<rect x="75" y="152" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="115.0" y="173.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">I</text>
+<path d="M115,150 L115,110" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M196,86 L276,86" fill="none" stroke="#D97904" stroke-width="2" marker-end="url(#arrow-D97904)"/>
+<text x="236" y="78" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">记忆</text>
+<rect x="280" y="64" width="158" height="44" rx="8" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="359" y="92" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">第 2 步：读 love</text>
+<rect x="319" y="152" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="359.0" y="173.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">love</text>
+<path d="M359,150 L359,110" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M440,86 L520,86" fill="none" stroke="#D97904" stroke-width="2" marker-end="url(#arrow-D97904)"/>
+<text x="480" y="78" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">记忆</text>
+<rect x="524" y="64" width="158" height="44" rx="8" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="603" y="92" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">第 3 步：读 llamas</text>
+<rect x="563" y="152" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="603.0" y="173.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<path d="M603,150 L603,110" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="24" y="216" font-size="14" fill="#D97904" font-weight="normal" text-anchor="start">第 2 步要等第 1 步的记忆算出来，第 3 步又要等第 2 步：只能顺序计算</text>
+<line x1="16" y1="236" x2="744" y2="236" stroke="#9AA5AE" stroke-dasharray="4 4"/>
+<text x="24" y="272" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">Transformer：所有词同时处理，注意力让每个词直接看其他词</text>
+<rect x="36" y="292" width="560" height="44" rx="8" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="316" y="320" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">三个位置在同一步里一起计算</text>
+<rect x="76" y="380" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="116.0" y="401.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">I</text>
+<path d="M116,378 L116,338" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="276" y="380" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="316.0" y="401.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">love</text>
+<path d="M316,378 L316,338" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="476" y="380" width="80" height="32" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="516.0" y="401.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<path d="M516,378 L516,338" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="612" y="320" font-size="14" fill="#17202A" font-weight="bold" text-anchor="start">没有“等上一步”</text>
+<text x="748" y="433" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

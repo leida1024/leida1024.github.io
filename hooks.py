@@ -177,6 +177,7 @@ def on_page_context(context, *, page, config, nav):
     lessons = _courses.get(posixpath.dirname(page.file.src_uri), []) if page in sum(_courses.values(), []) else []
     position = lessons.index(page) if lessons else 0
     context["course_pages"] = lessons
+    context["course_home"] = posixpath.dirname(page.file.src_uri) + "/"
     context["course_title"] = page.meta.get("course", "课程")
     context["course_previous"] = lessons[position - 1] if position else None
     context["course_next"] = lessons[position + 1] if position + 1 < len(lessons) else None

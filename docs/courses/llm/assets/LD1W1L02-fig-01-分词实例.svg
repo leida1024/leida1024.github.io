@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">分词：文字 → token → token ID（GPT-3 分词器的实际输出）</text>
+<text x="24" y="82" font-size="19" fill="#17202A" font-weight="normal" text-anchor="start">Her vocalization was melodic</text>
+<rect x="24" y="108" width="104" height="36" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="76.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">Her</text>
+<path d="M76.0,148 L76.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="76.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">9360</text>
+<rect x="140" y="108" width="104" height="36" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="192.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">␣vocal</text>
+<path d="M192.0,148 L192.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="192.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">12435</text>
+<rect x="256" y="108" width="104" height="36" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="308.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">ization</text>
+<path d="M308.0,148 L308.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="308.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">1634</text>
+<rect x="372" y="108" width="104" height="36" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="424.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">␣was</text>
+<path d="M424.0,148 L424.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="424.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">373</text>
+<rect x="488" y="108" width="104" height="36" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="540.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">␣mel</text>
+<path d="M540.0,148 L540.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="540.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">7758</text>
+<rect x="604" y="108" width="104" height="36" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="656.0" y="131.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">odic</text>
+<path d="M656.0,148 L656.0,188" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="656.0" y="212" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">29512</text>
+<text x="24" y="252" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">␣ 表示 token 开头的空格；橙色：vocalization 被切成了两个 token</text>
+<text x="748" y="283" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

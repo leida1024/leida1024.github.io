@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">把两个神经元的权重排成矩阵：行向量 × 矩阵</text>
+<text x="99" y="94" font-size="16" fill="#2C6E9E" font-weight="bold" text-anchor="middle">输入 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">x</tspan> [1, 3]</text>
+<rect x="24" y="150" width="50" height="38" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.1"/>
+<text x="49.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">2</text>
+<rect x="74" y="150" width="50" height="38" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.1"/>
+<text x="99.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">1</text>
+<rect x="124" y="150" width="50" height="38" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.1"/>
+<text x="149.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">4</text>
+<text x="194" y="176" font-size="22" fill="#17202A" font-weight="normal" text-anchor="middle">×</text>
+<text x="264" y="94" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">权重 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">W</tspan> [3, 2]</text>
+<rect x="214" y="112" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="239.0" y="137.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">1</text>
+<rect x="264" y="112" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="289.0" y="137.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">3</text>
+<rect x="214" y="150" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="239.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">2</text>
+<rect x="264" y="150" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="289.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">0</text>
+<rect x="214" y="188" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="239.0" y="213.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">0</text>
+<rect x="264" y="188" width="50" height="38" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="289.0" y="213.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">1</text>
+<rect x="212" y="110" width="54" height="118" rx="3" fill="none" stroke="#D97904" stroke-width="2.4"/>
+<text x="334" y="176" font-size="22" fill="#17202A" font-weight="normal" text-anchor="middle">=</text>
+<text x="404" y="94" font-size="16" fill="#1B7F5A" font-weight="bold" text-anchor="middle">输出 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">y</tspan> [1, 2]</text>
+<rect x="354" y="150" width="50" height="38" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.1"/>
+<text x="379.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">4</text>
+<rect x="404" y="150" width="50" height="38" fill="#E3F2EC" stroke="#1B7F5A" stroke-width="1.1"/>
+<text x="429.0" y="175.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">10</text>
+<rect x="352" y="148" width="54" height="42" rx="3" fill="none" stroke="#D97904" stroke-width="2.4"/>
+<text x="484" y="138" font-size="16" fill="#D97904" font-weight="bold" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">y</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">1</tspan><tspan dy="-4.3"> = 2×1 + 1×2 + 4×0 = 4</tspan></text>
+<text x="484" y="176" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">y</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif">2</tspan><tspan dy="-4.3"> = 2×3 + 1×0 + 4×1 = 10</tspan></text>
+<text x="484" y="216" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">W</tspan> 的第 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">j</tspan> 列 = 第 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">j</tspan> 个神经元的权重</text>
+<text x="24" y="278" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">橙框：第 1 个神经元的权重与它的输出。多个 token 时，把它们的行向量从上到下叠成 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">X</tspan>（<tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">n</tspan> 行），</text>
+<text x="24" y="300" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">X</tspan><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">W</tspan> 的第 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">i</tspan> 行就是第 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="15.1">i</tspan> 个 token 的输出</text>
+<text x="748" y="343" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">权重只有一份，所有请求共用；数据每个请求各有一份</text>
+<rect x="24" y="68" width="330" height="64" rx="8" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="38" y="92" font-size="14" fill="#17202A" font-weight="bold" text-anchor="start">请求 A</text>
+<text x="98" y="92" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">Tell me something about llamas</text>
+<rect x="38" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="56" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="74" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="92" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="110" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="128" y="104" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<text x="342" y="118" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">6 行向量</text>
+<path d="M358,100 L436,100" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="24" y="148" width="330" height="64" rx="8" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="38" y="172" font-size="14" fill="#17202A" font-weight="bold" text-anchor="start">请求 B</text>
+<text x="98" y="172" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">我今天很开心</text>
+<rect x="38" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="56" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="74" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="92" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="110" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="128" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="146" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="164" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="182" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="200" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="218" y="184" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<text x="342" y="198" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">11 行向量</text>
+<path d="M358,180 L436,156" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="24" y="228" width="330" height="64" rx="8" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="38" y="252" font-size="14" fill="#17202A" font-weight="bold" text-anchor="start">请求 C</text>
+<text x="98" y="252" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">Her vocalization was melodic</text>
+<rect x="38" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="56" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="74" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="92" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="110" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<rect x="128" y="264" width="15" height="16" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="0.9"/>
+<text x="342" y="278" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">6 行向量</text>
+<path d="M358,260 L436,212" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="442" y="68" width="294" height="224" rx="10" fill="#E6EFF6" stroke="#2C6E9E" stroke-width="1.2"/>
+<text x="589" y="116" font-size="19" fill="#2C6E9E" font-weight="bold" text-anchor="middle">权重</text>
+<text x="589" y="152" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">GPT-3：1750 亿个数</text>
+<text x="589" y="180" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle"><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">W</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic">E</tspan><tspan dy="-4.3">、</tspan><tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="17.3">W</tspan><tspan dy="4.3" font-size="12.8" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic">U</tspan><tspan dy="-4.3">、各 block 的矩阵</tspan></text>
+<text x="589" y="208" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">训练后固定，只读</text>
+<text x="589" y="272" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">所有请求读同一份</text>
+<text x="24" y="316" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">每个请求的数据（token 向量和中间结果）各不相同，用完即弃；</text>
+<text x="24" y="338" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">B 的 11 行来自 GPT-3 分词器把 6 个汉字切成的 11 个 token</text>
+<text x="748" y="363" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

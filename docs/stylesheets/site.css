@@ -228,7 +228,8 @@ body {
 
 .course-tree strong { display: block; padding: 0.2rem 0.5rem 0.6rem; font-size: 0.8rem; }
 .course-tree ol { margin: 0; padding: 0; list-style: none; }
-.course-tree a {
+.course-tree strong a { padding: 0; color: inherit; }
+.course-tree ol a {
   display: block;
   padding: 0.38rem 0.5rem;
   border-radius: 5px;
@@ -236,7 +237,7 @@ body {
   line-height: 1.5;
 }
 .course-tree a:hover { color: var(--site-link); }
-.course-tree a[aria-current] { background: var(--site-tint); color: var(--site-link); font-weight: 700; }
+.course-tree ol a[aria-current] { background: var(--site-tint); color: var(--site-link); font-weight: 700; }
 
 .site-quick-search {
   position: fixed;

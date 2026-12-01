@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker><marker id="arrow-D97904" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97904"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">自回归生成：每步把选出的 token 追加到末尾</text>
+<text x="722" y="72" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">上下文长度</text>
+<text x="24" y="111" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">第 1 步</text>
+<rect x="84" y="90" width="49" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="108.5" y="110.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Tell</text>
+<rect x="137" y="90" width="40" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="157.0" y="110.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">me</text>
+<rect x="181" y="90" width="84" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="223.0" y="110.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">something</text>
+<rect x="269" y="90" width="54" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="296.0" y="110.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">about</text>
+<rect x="327" y="90" width="62" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="358.0" y="110.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<path d="M397,105.0 L437,105.0" fill="none" stroke="#D97904" stroke-width="1.8" marker-end="url(#arrow-D97904)"/>
+<rect x="443" y="90" width="63" height="30" rx="6" fill="white" stroke="#D97904" stroke-width="1.2"/>
+<text x="474.5" y="110.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">Llamas</text>
+<text x="722" y="112" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">5</text>
+<text x="24" y="169" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">第 2 步</text>
+<rect x="84" y="148" width="49" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="108.5" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Tell</text>
+<rect x="137" y="148" width="40" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="157.0" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">me</text>
+<rect x="181" y="148" width="84" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="223.0" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">something</text>
+<rect x="269" y="148" width="54" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="296.0" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">about</text>
+<rect x="327" y="148" width="62" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="358.0" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<rect x="393" y="148" width="63" height="30" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="424.5" y="168.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Llamas</text>
+<path d="M464,163.0 L504,163.0" fill="none" stroke="#D97904" stroke-width="1.8" marker-end="url(#arrow-D97904)"/>
+<rect x="510" y="148" width="40" height="30" rx="6" fill="white" stroke="#D97904" stroke-width="1.2"/>
+<text x="530.0" y="168.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">are</text>
+<text x="722" y="170" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">6</text>
+<text x="24" y="227" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">第 3 步</text>
+<rect x="84" y="206" width="49" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="108.5" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Tell</text>
+<rect x="137" y="206" width="40" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="157.0" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">me</text>
+<rect x="181" y="206" width="84" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="223.0" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">something</text>
+<rect x="269" y="206" width="54" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="296.0" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">about</text>
+<rect x="327" y="206" width="62" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="358.0" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<rect x="393" y="206" width="63" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="424.5" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Llamas</text>
+<rect x="460" y="206" width="40" height="30" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="480.0" y="226.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">are</text>
+<path d="M508,221.0 L548,221.0" fill="none" stroke="#D97904" stroke-width="1.8" marker-end="url(#arrow-D97904)"/>
+<rect x="554" y="206" width="62" height="30" rx="6" fill="white" stroke="#D97904" stroke-width="1.2"/>
+<text x="585.0" y="226.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">social</text>
+<text x="722" y="228" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">7</text>
+<text x="24" y="285" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">第 4 步</text>
+<rect x="84" y="264" width="49" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="108.5" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Tell</text>
+<rect x="137" y="264" width="40" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="157.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">me</text>
+<rect x="181" y="264" width="84" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="223.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">something</text>
+<rect x="269" y="264" width="54" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="296.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">about</text>
+<rect x="327" y="264" width="62" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="358.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<rect x="393" y="264" width="63" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="424.5" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">Llamas</text>
+<rect x="460" y="264" width="40" height="30" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="480.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">are</text>
+<rect x="504" y="264" width="62" height="30" rx="6" fill="#FBEFDF" stroke="#D97904" stroke-width="1.2"/>
+<text x="535.0" y="284.0" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">social</text>
+<path d="M574,279.0 L614,279.0" fill="none" stroke="#D97904" stroke-width="1.8" marker-end="url(#arrow-D97904)"/>
+<rect x="620" y="264" width="69" height="30" rx="6" fill="white" stroke="#D97904" stroke-width="1.2"/>
+<text x="654.5" y="284.0" font-size="14" fill="#D97904" font-weight="bold" text-anchor="middle">animals</text>
+<text x="722" y="286" font-size="16" fill="#17202A" font-weight="bold" text-anchor="middle">8</text>
+<text x="24" y="344" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">灰框：已在上下文中；橙底：上一步刚追加的 token；</text>
+<text x="24" y="366" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">箭头右侧：本步选出的 token。回答文字为示意</text>
+<text x="748" y="413" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

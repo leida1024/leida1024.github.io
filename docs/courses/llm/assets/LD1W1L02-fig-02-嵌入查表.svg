@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker><marker id="arrow-D97904" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97904"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">嵌入：按 token ID 从嵌入矩阵 <tspan font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic" font-size="20.5">W</tspan><tspan dy="5.1" font-size="15.2" font-family="'Times New Roman', 'Cambria Math', 'STIX Two Math', serif" font-style="italic">E</tspan><tspan dy="-5.1"> 中取出一行</tspan></text>
+<text x="88" y="84" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">token ID</text>
+<text x="88" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="end">0</text>
+<rect x="100" y="96" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="128.0" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.02</text>
+<rect x="156" y="96" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="184.0" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.11</text>
+<rect x="212" y="96" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="240.0" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.07</text>
+<rect x="268" y="96" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="296.0" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">…</text>
+<rect x="324" y="96" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="352.0" y="120" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.31</text>
+<text x="88" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="end">1</text>
+<rect x="100" y="132" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="128.0" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.40</text>
+<rect x="156" y="132" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="184.0" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.05</text>
+<rect x="212" y="132" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="240.0" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.18</text>
+<rect x="268" y="132" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="296.0" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">…</text>
+<rect x="324" y="132" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="352.0" y="156" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.02</text>
+<text x="88" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="end">⋮</text>
+<rect x="100" y="168" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="128.0" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="156" y="168" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="184.0" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="212" y="168" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="240.0" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="268" y="168" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="296.0" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle"></text>
+<rect x="324" y="168" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="352.0" y="192" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<text x="88" y="228" font-size="14" fill="#D97904" font-weight="bold" text-anchor="end">12435</text>
+<rect x="100" y="204" width="56" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="128.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.12</text>
+<rect x="156" y="204" width="56" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="184.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.53</text>
+<rect x="212" y="204" width="56" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="240.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.08</text>
+<rect x="268" y="204" width="56" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="296.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">…</text>
+<rect x="324" y="204" width="56" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="352.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.27</text>
+<text x="88" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="end">⋮</text>
+<rect x="100" y="240" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="128.0" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="156" y="240" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="184.0" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="212" y="240" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="240.0" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<rect x="268" y="240" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="296.0" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle"></text>
+<rect x="324" y="240" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="352.0" y="264" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">⋮</text>
+<text x="88" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="end">50256</text>
+<rect x="100" y="276" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="128.0" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.09</text>
+<rect x="156" y="276" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="184.0" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.33</text>
+<rect x="212" y="276" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="240.0" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.21</text>
+<rect x="268" y="276" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="296.0" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">…</text>
+<rect x="324" y="276" width="56" height="36" fill="white" stroke="#9AA5AE" stroke-width="1.1"/>
+<text x="352.0" y="300" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.14</text>
+<text x="240.0" y="340" font-size="14" fill="#65727E" font-weight="normal" text-anchor="middle">50,257 行（每个 token 一行）× 12,288 列</text>
+<path d="M390,222.0 L442,222.0" fill="none" stroke="#D97904" stroke-width="2" marker-end="url(#arrow-D97904)"/>
+<text x="452" y="190" font-size="16" fill="#D97904" font-weight="bold" text-anchor="start">token “␣vocal” 的向量</text>
+<rect x="452" y="204" width="50" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="477.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.12</text>
+<rect x="502" y="204" width="50" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="527.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">−0.53</text>
+<rect x="552" y="204" width="50" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="577.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.08</text>
+<rect x="602" y="204" width="50" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="627.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">…</text>
+<rect x="652" y="204" width="50" height="36" fill="#FBEFDF" stroke="#D97904" stroke-width="1.1"/>
+<text x="677.0" y="228" font-size="14" fill="#17202A" font-weight="normal" text-anchor="middle">0.27</text>
+<text x="452" y="266" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">长度 12,288，只代表这个 token 本身</text>
+<text x="452" y="288" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">矩阵中的数值为示意</text>
+<text x="748" y="383" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>

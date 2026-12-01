@@ -3,6 +3,7 @@
 {% set current = page.url | d("") %}
 {% set links = [
   ("", "Home" if english else "主页", current == root),
+  ("courses/llm/", "课程", current.startswith("courses/")),
   ("topics/", "Topics" if english else "专题", current.startswith(("topics/", "en/topics/"))),
   ("category/", "Categories" if english else "分类", current.startswith(root ~ "category/")),
   ("timeline/", "Timeline" if english else "时间线", current.startswith(root ~ "timeline/")),
@@ -10,7 +11,7 @@
 ] %}
 {% set has_tree = course_pages or (not english and site_categories and page and (page.categories or current.startswith("category/"))) %}
 {% macro section_links() %}
-  {% for path, label, active in links %}
+  {% for path, label, active in links if not (english and path.startswith("courses/")) %}
     <a href="{{ (root ~ path) | url }}"{% if active %} aria-current="{{ 'page' if current == root ~ path else 'location' }}"{% endif %}>{{ label }}</a>
   {% endfor %}
 {% endmacro %}
@@ -53,7 +54,7 @@
   <div class="site-sidebar__preferences">{{ preferences() }}</div>
   {% if course_pages %}
     <nav class="course-tree" aria-label="课程目录">
-      <strong>{{ course_title }}</strong>
+      <strong><a href="{{ course_home | url }}">{{ course_title }}</a></strong>
       <ol>
         {% for lesson in course_pages %}
           <li><a href="{{ lesson.url | url }}"{% if lesson == page %} aria-current="page"{% endif %}>{{ lesson.meta.short_title or lesson.title }}</a></li>

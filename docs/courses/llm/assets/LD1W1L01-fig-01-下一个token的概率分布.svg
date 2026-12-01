@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#65727E"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+<text x="24" y="34" font-size="19" fill="#17202A" font-weight="bold" text-anchor="start">输入一段文字，模型输出“下一个 token”的概率分布</text>
+<rect x="24" y="66" width="53" height="34" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="50.5" y="88.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">Tell</text>
+<rect x="83" y="66" width="40" height="34" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="103.0" y="88.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">me</text>
+<rect x="129" y="66" width="93" height="34" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="175.5" y="88.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">something</text>
+<rect x="228" y="66" width="60" height="34" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="258.0" y="88.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">about</text>
+<rect x="294" y="66" width="68" height="34" rx="6" fill="#F4F6F8" stroke="#9AA5AE" stroke-width="1.2"/>
+<text x="328.0" y="88.0" font-size="16" fill="#17202A" font-weight="normal" text-anchor="middle">llamas</text>
+<path d="M374,83 L420,83" fill="none" stroke="#65727E" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="430" y="88" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">下一个 token 是什么？</text>
+<text x="220" y="158" font-size="16" fill="#17202A" font-weight="normal" text-anchor="end">Llamas</text>
+<rect x="232" y="140" width="453.6" height="24" rx="3" fill="#D97904"/>
+<text x="693.5999999999999" y="158" font-size="16" fill="#D97904" font-weight="bold" text-anchor="start">0.42</text>
+<text x="220" y="196" font-size="16" fill="#17202A" font-weight="normal" text-anchor="end">Sure</text>
+<rect x="232" y="178" width="248.4" height="24" rx="3" fill="#2C6E9E"/>
+<text x="488.4" y="196" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start">0.23</text>
+<text x="220" y="234" font-size="16" fill="#17202A" font-weight="normal" text-anchor="end">Here</text>
+<rect x="232" y="216" width="162.0" height="24" rx="3" fill="#2C6E9E"/>
+<text x="402.0" y="234" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start">0.15</text>
+<text x="220" y="272" font-size="16" fill="#17202A" font-weight="normal" text-anchor="end">The</text>
+<rect x="232" y="254" width="86.4" height="24" rx="3" fill="#2C6E9E"/>
+<text x="326.4" y="272" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start">0.08</text>
+<text x="220" y="310" font-size="16" fill="#17202A" font-weight="normal" text-anchor="end">A</text>
+<rect x="232" y="292" width="54.0" height="24" rx="3" fill="#2C6E9E"/>
+<text x="294.0" y="310" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start">0.05</text>
+<text x="220" y="348" font-size="14" fill="#65727E" font-weight="normal" text-anchor="end">其余 5 万多个 token 合计</text>
+<rect x="232" y="330" width="75.6" height="24" rx="3" fill="#9AA5AE"/>
+<text x="315.6" y="348" font-size="16" fill="#17202A" font-weight="normal" text-anchor="start">0.07</text>
+<text x="24" y="396" font-size="14" fill="#65727E" font-weight="normal" text-anchor="start">橙色：概率最高的 token；概率为示意数值，全部概率之和为 1</text>
+<text x="748" y="423" font-size="11.5" fill="#65727E" text-anchor="end" data-audit="skip"><tspan fill-opacity="0.35">雷达</tspan> · @leida1024</text>
+</g>
+</svg>
